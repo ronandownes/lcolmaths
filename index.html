@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaving Certificate Ordinary Level Maths</title>
+<meta name="description" content="One Ordinary Level Maths learning outcome at a time. 1.1 Counting: arrangements of distinct objects.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:TeX;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/fonts/KaTeX_Main-Regular.woff2) format("woff2");font-display:swap}
+:root{--blue:#0000ff;--red:#b00000;--green:#006b31;--white:#fff;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--white)}
+body{margin:0;color:var(--blue);background:var(--white);font:clamp(1.05rem,2.4vw,1.3rem)/1.52 TeX,"Latin Modern Roman",Georgia,serif}
+main{width:min(100%,48rem);margin-inline:auto;padding:clamp(1rem,5vw,3.8rem) clamp(1.1rem,5vw,3rem) 4.5rem}
+header{margin-bottom:clamp(1.75rem,4vw,3rem);padding-bottom:.55rem;border-bottom:1px solid var(--blue)}
+h1{font-size:clamp(1.1rem,3vw,1.55rem);font-weight:normal;margin:0}
+h2{font-size:clamp(1.95rem,7vw,3.2rem);font-weight:normal;line-height:1.08;margin:.22em 0 .45em}
+h3{font-size:1.1em;margin:.9em 0 .25em;font-weight:normal}
+.strand,.label{font-size:.84em;color:var(--green);margin:0}
+p{margin:.5em 0}
+a{color:inherit;text-underline-offset:.18em}
+.question{margin-top:clamp(1.3rem,4vw,2.2rem);padding-top:.6rem;border-top:1px solid var(--blue)}
+summary{cursor:pointer;color:var(--green);width:fit-content;padding:.23em 0}
+details{margin-top:.7em}
+.solution{padding:.35rem 0 0}
+.slots{display:flex;align-items:center;justify-content:center;gap:clamp(.17rem,1vw,.5rem);margin:1rem 0 .55rem;padding:0;white-space:nowrap;list-style:none}
+.slot{display:grid;place-items:center;min-width:clamp(1.28rem,5vw,2.25rem);aspect-ratio:1;border:1px solid currentColor;border-radius:50%;line-height:1}
+.times{color:var(--red)}
+.result{text-align:center;font-size:1.25em;margin:.25em 0 .65em}
+.source{font-size:.78em;color:var(--green);margin-top:1.6rem}
+button{color:var(--blue);background:var(--white)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+#view{position:fixed;inset:auto max(.3rem,env(safe-area-inset-right)) max(.3rem,env(safe-area-inset-bottom)) auto;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:4px;cursor:pointer;padding:0}
+#view[hidden]{display:none}
+#view svg{width:16px;height:16px}
+#view[aria-pressed=true] .expand,#view[aria-pressed=false] .shrink{display:none}
+body.focus main{width:min(100%,55rem)}
+:fullscreen{background:var(--white);overflow:auto}
+@media print{main{width:auto;padding:0}#view{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Leaving Certificate Ordinary Level Maths</h1></header>
+<article id="counting-arrangements" aria-labelledby="outcome-title">
+<p class="strand">Statistics and Probability</p>
+<h2 id="outcome-title">1.1 Counting</h2>
+<p class="label">Learning outcome</p>
+<p>Count the arrangements of <var>n</var> distinct objects (<var>n</var>!).</p>
+<section class="question" aria-labelledby="question-title">
+<h3 id="question-title">Exam-style question</h3>
+<p>There are seven letter cards, one for each letter in <strong>MUNSTER</strong>. In how many ways can all seven cards be arranged in a row?</p>
+<details>
+<summary>Show solution</summary>
+<div class="solution">
+<p>Draw one circle for each position. There are seven choices for the first position, then six, and so on. Each card is used once.</p>
+<div class="slots" role="img" aria-label="Seven choices times six times five times four times three times two times one">
+<span class="slot">7</span><span class="times">×</span><span class="slot">6</span><span class="times">×</span><span class="slot">5</span><span class="times">×</span><span class="slot">4</span><span class="times">×</span><span class="slot">3</span><span class="times">×</span><span class="slot">2</span><span class="times">×</span><span class="slot">1</span>
+</div>
+<p class="result"><strong>7! = 5,040</strong></p>
+<p>Multiply the numbers of choices at each step. This is the <em>fundamental principle of counting</em>.</p>
+<p>The seven cards can be arranged in <strong>5,040 ways</strong>.</p>
+</div>
+</details>
+</section>
+<p class="source"><a href="https://ncca.ie/media/2122/lc-mathematics-syllabus.pdf#page=17">Ordinary Level syllabus · §1.1</a></p>
+</article>
+</main>
+<button id="view" type="button" aria-label="Full screen" title="Full screen" aria-pressed="false" hidden>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path class="expand" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="shrink" d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg>
+</button>
+<script>
+const view=document.getElementById('view');
+const root=document.documentElement;
+const native=Boolean(document.fullscreenEnabled&&root.requestFullscreen);
+let focus=false;
+function sync(){
+ const active=Boolean(document.fullscreenElement)||focus;
+ const name=document.fullscreenElement?'Exit full screen':focus?'Exit focus view':native?'Full screen':'Focus view';
+ view.setAttribute('aria-pressed',String(active));view.setAttribute('aria-label',name);view.title=name;
+}
+function toggleFocus(){
+ focus=!focus;document.body.classList.toggle('focus',focus);sync();
+}
+view.hidden=false;
+view.addEventListener('click',async()=>{
+ if(document.fullscreenElement) await document.exitFullscreen();
+ else if(focus||!native) toggleFocus();
+ else {try {await root.requestFullscreen()} catch {toggleFocus()}}
+});
+document.addEventListener('fullscreenchange',sync);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&focus)toggleFocus()});
+sync();
+</script>
+</body>
+</html>
