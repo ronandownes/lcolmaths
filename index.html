@@ -35,9 +35,8 @@
     .strand-index { position: sticky; top: 1.1rem; margin-top: 1.55rem; min-width: 0; font-family: var(--sans); --toggle-size: 2.2rem; }
     .strand-index summary { cursor: pointer; list-style: none; }
     .strand-index summary::-webkit-details-marker { display: none; }
-    #strand-menu > summary { display: flex; align-items: center; gap: .8rem; min-height: 2.75rem; width: fit-content; color: var(--ink); font-weight: 650; }
-    .strand-index summary::after { content: ""; display: block; width: .44rem; height: .44rem; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
-    .strand-index details[open] > summary::after { transform: translateY(-.1rem) rotate(45deg); }
+    #strand-menu > summary { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--ink); border-radius: .2rem; }
+    .menu-icon { display: block; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
     .index-tree, .index-list { padding: 0; margin: 0; list-style: none; }
     .index-tree { margin-top: .2rem; padding: 0 .35rem .45rem .2rem; max-height: calc(100vh - 5.55rem); max-height: calc(100dvh - 5.55rem); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
     .index-group > .index-list { margin: .05rem 0 .45rem .47rem; border-left: 1px solid var(--line); padding-left: .55rem; }
@@ -51,6 +50,7 @@
     .index-link[aria-current="location"] { color: #174e34; background: #e7f2eb; font-weight: 650; }
     .index-group > summary { position: absolute; inset: 0 0 auto auto; width: var(--toggle-size); height: var(--toggle-size); display: grid; place-items: center; border-radius: .2rem; }
     .index-group > summary:hover, .index-group > summary:focus-visible { background: #eff5f0; }
+    #strand-menu > summary:hover, #strand-menu > summary:focus-visible { background: #eff5f0; }
     .index-tree :focus-visible { outline-offset: -2px; }
     .index-link .source-equation { max-width: 100%; }
     .index-link .source-equation svg { vertical-align: middle; }
@@ -85,7 +85,7 @@
       .spread { display: block; }
       .strand-index { position: static; top: 0; z-index: 2; margin: 0; background: white; border-bottom: 1px solid var(--line); --toggle-size: 2.75rem; }
       .enhanced .strand-index { position: sticky; }
-      #strand-menu > summary { width: 100%; justify-content: space-between; padding-right: .4rem; font-size: 1rem; }
+      #strand-menu > summary { width: 2.75rem; height: 2.75rem; }
       .index-tree { max-height: 56vh; max-height: 56dvh; padding-bottom: .35rem; }
       .index-link { min-height: 2.75rem; align-content: center; }
       .index-group > .index-list { padding-left: .45rem; margin-left: .4rem; }
@@ -151,7 +151,7 @@
   <div class="spread wrap">
     <nav class="strand-index" id="strands" aria-label="Learning outcomes by strand">
       <details id="strand-menu" open>
-        <summary>Strands</summary>
+        <summary aria-label="Contents and learning outcomes" title="Contents and learning outcomes"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
         <ol class="index-tree" role="list">
 <li class="index-branch"><a class="index-link branch-link index-numbered" href="#statistics-and-probability"><span class="nav-number">1</span> <span>Statistics and Probability</span></a>
   <details class="index-group" name="index-strands"><summary aria-label="Topics in 1 Statistics and Probability" title="Topics in 1 Statistics and Probability"></summary>
