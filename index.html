@@ -31,17 +31,33 @@
     .brand-mark { width: 1.42em; height: 1.42em; flex: none; }
     h1, h2, h3 { margin: 0; line-height: 1.17; }
     h1 { margin-top: .33em; font-size: clamp(2.08rem, 5.2vw, 3.72rem); letter-spacing: -.035em; text-wrap: balance; }
-    .spread { display: grid; grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.9rem); align-items: start; }
-    .strand-index { position: sticky; top: 1.1rem; margin-top: 1.55rem; font-family: var(--sans); }
-    .strand-index summary { display: flex; align-items: center; gap: .8rem; width: fit-content; min-height: 2.75rem; cursor: pointer; list-style: none; font-weight: 650; color: var(--ink); }
+    .spread { display: grid; grid-template-columns: minmax(15rem, 28%) minmax(0, 1fr); gap: clamp(1.6rem, 3.5vw, 3.1rem); align-items: start; }
+    .strand-index { position: sticky; top: 1.1rem; margin-top: 1.55rem; min-width: 0; font-family: var(--sans); --toggle-size: 2.2rem; }
+    .strand-index summary { cursor: pointer; list-style: none; }
     .strand-index summary::-webkit-details-marker { display: none; }
-    .strand-index summary::after { content: ""; width: .48rem; height: .48rem; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: translateY(-.1rem) rotate(45deg); }
-    .strand-index details[open] summary::after { transform: translateY(.15rem) rotate(225deg); }
-    .strand-index ol { margin: .2rem 0 0; padding: 0; list-style: none; }
-    .strand-index a { display: grid; grid-template-columns: 1.15rem 1fr; gap: .38rem; align-items: baseline; padding: .46rem .2rem .46rem 0; font-size: .99rem; line-height: 1.35; text-decoration: none; }
-    .strand-index a:hover, .strand-index a:focus-visible { text-decoration: underline; }
-    .nav-number, .code { font-variant-numeric: tabular-nums; }
-    .nav-number { color: var(--muted); font-size: .85em; }
+    #strand-menu > summary { display: flex; align-items: center; gap: .8rem; min-height: 2.75rem; width: fit-content; color: var(--ink); font-weight: 650; }
+    .strand-index summary::after { content: ""; display: block; width: .44rem; height: .44rem; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+    .strand-index details[open] > summary::after { transform: translateY(-.1rem) rotate(45deg); }
+    .index-tree, .index-list { padding: 0; margin: 0; list-style: none; }
+    .index-tree { margin-top: .2rem; padding: 0 .35rem .45rem .2rem; max-height: calc(100vh - 5.55rem); max-height: calc(100dvh - 5.55rem); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+    .index-group > .index-list { margin: .05rem 0 .45rem .47rem; border-left: 1px solid var(--line); padding-left: .55rem; }
+    .index-branch { position: relative; }
+    .index-link { display: block; padding: .38rem .25rem; color: var(--green); text-decoration: none; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.38; border-radius: .16rem; }
+    .branch-link { margin-right: var(--toggle-size); min-height: var(--toggle-size); align-content: center; }
+    .index-numbered { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-content: center; align-items: baseline; column-gap: .47rem; }
+    .index-tree > li > .branch-link { font-size: 1rem; }
+    .index-link .code, .nav-number { color: var(--muted); font: inherit; font-size: .84em; font-variant-numeric: tabular-nums; }
+    .index-link:hover, .index-link:focus-visible { text-decoration: underline; }
+    .index-link[aria-current="location"] { color: #174e34; background: #e7f2eb; font-weight: 650; }
+    .index-group > summary { position: absolute; inset: 0 0 auto auto; width: var(--toggle-size); height: var(--toggle-size); display: grid; place-items: center; border-radius: .2rem; }
+    .index-group > summary:hover, .index-group > summary:focus-visible { background: #eff5f0; }
+    .index-tree :focus-visible { outline-offset: -2px; }
+    .index-link .source-equation { max-width: 100%; }
+    .index-link .source-equation svg { vertical-align: middle; }
+    main li[id], main .item-tail[id], main h4[id], main details.common { scroll-margin-top: 1.2rem; }
+    @media screen {
+      main li:target, main h4:target, main .item-tail:target { background: #edf5ef; outline: 2px solid #b4cdbd; outline-offset: .15rem; }
+    }
     main { min-width: 0; }
     .strand { padding: 2rem 0 1.65rem; scroll-margin-top: 1rem; }
     .strand + .strand { border-top: 1px solid var(--ink); }
@@ -67,13 +83,14 @@
     :fullscreen { background: white; overflow: auto; }
     @media (max-width: 51.99rem) {
       .spread { display: block; }
-      .strand-index { position: static; top: 0; z-index: 2; margin: 0; background: white; border-bottom: 1px solid var(--line); }
+      .strand-index { position: static; top: 0; z-index: 2; margin: 0; background: white; border-bottom: 1px solid var(--line); --toggle-size: 2.75rem; }
       .enhanced .strand-index { position: sticky; }
-      .strand-index summary { width: 100%; justify-content: space-between; padding-right: .4rem; font-size: 1rem; }
-      .strand-index ol { max-height: 52vh; overflow-y: auto; margin: 0 0 .45rem; }
-      .strand-index a { min-height: 2.75rem; align-content: center; }
+      #strand-menu > summary { width: 100%; justify-content: space-between; padding-right: .4rem; font-size: 1rem; }
+      .index-tree { max-height: 56vh; max-height: 56dvh; padding-bottom: .35rem; }
+      .index-link { min-height: 2.75rem; align-content: center; }
+      .index-group > .index-list { padding-left: .45rem; margin-left: .4rem; }
       .strand { padding-top: 1.5rem; }
-      .strand, .topic, .anchor, .topic h3 { scroll-margin-top: 3.45rem; }
+      main :is(.strand, .topic, .anchor, h3, li, h4, .item-tail, details.common)[id] { scroll-margin-top: 3.45rem; }
       .credit p { margin-right: 2.8rem; }
     }
     @media (max-width: 34rem) {
@@ -135,142 +152,592 @@
     <nav class="strand-index" id="strands" aria-label="Learning outcomes by strand">
       <details id="strand-menu" open>
         <summary>Strands</summary>
-        <ol role="list">
-          <li><a href="#statistics-and-probability"><span class="nav-number">1</span> <span>Statistics and Probability</span></a></li>
-          <li><a href="#geometry-and-trigonometry"><span class="nav-number">2</span> <span>Geometry and Trigonometry</span></a></li>
-          <li><a href="#number"><span class="nav-number">3</span> <span>Number</span></a></li>
-          <li><a href="#algebra"><span class="nav-number">4</span> <span>Algebra</span></a></li>
-          <li><a href="#functions"><span class="nav-number">5</span> <span>Functions</span></a></li>
+        <ol class="index-tree" role="list">
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#statistics-and-probability"><span class="nav-number">1</span> <span>Statistics and Probability</span></a>
+  <details class="index-group" name="index-strands"><summary aria-label="Topics in 1 Statistics and Probability" title="Topics in 1 Statistics and Probability"></summary>
+    <ul class="index-list" role="list">
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-1-1"><span class="code">1.1</span> <span>Counting</span></a>
+  <details class="index-group" name="index-statistics-and-probability"><summary aria-label="Learning outcomes in 1.1 Counting" title="Learning outcomes in 1.1 Counting"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-1-1-outcome-1">count the arrangements of n distinct objects (<i>n</i>!)</a></li>
+<li><a class="index-link" href="#section-1-1-outcome-2">count the number of ways of arranging r objects from <i>n</i> distinct objects</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-1-2"><span class="code">1.2</span> <span>Concepts of probability</span></a>
+  <details class="index-group" name="index-statistics-and-probability"><summary aria-label="Learning outcomes in 1.2 Concepts of probability" title="Learning outcomes in 1.2 Concepts of probability"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-1-2-outcome-1">use set theory to discuss experiments, outcomes, sample spaces</a></li>
+<li><a class="index-link" href="#section-1-2-outcome-2">discuss basic rules of probability (AND/OR, mutually exclusive) through the use of Venn diagrams</a></li>
+<li><a class="index-link" href="#section-1-2-outcome-3">calculate expected value and understand that this does not need to be one of the outcomes</a></li>
+<li><a class="index-link" href="#section-1-2-outcome-4">recognise the role of expected value in decision making and explore the issue of fair games</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-1-3"><span class="code">1.3</span> <span>Outcomes of random processes</span></a>
+  <details class="index-group" name="index-statistics-and-probability"><summary aria-label="Learning outcomes in 1.3 Outcomes of random processes" title="Learning outcomes in 1.3 Outcomes of random processes"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-1-3-outcome-1">find the probability that two independent events both occur</a></li>
+<li><a class="index-link" href="#section-1-3-outcome-2">apply an understanding of Bernoulli trials∗</a></li>
+<li><a class="index-link" href="#section-1-3-outcome-3">solve problems involving up to 3 Bernoulli trials</a></li>
+<li><a class="index-link" href="#section-1-3-outcome-4">calculate the probability that the 1<sup>st</sup> success occurs on the <i>n</i><sup>th</sup> Bernoulli trial where <i>n</i> is specified</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-1-4"><span class="code">1.4</span> <span>Statistical reasoning with an aim to becoming a statistically aware consumer</span></a>
+  <details class="index-group" name="index-statistics-and-probability"><summary aria-label="Learning outcomes in 1.4 Statistical reasoning with an aim to becoming a statistically aware consumer" title="Learning outcomes in 1.4 Statistical reasoning with an aim to becoming a statistically aware consumer"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-1-4-outcome-1">discuss populations and samples</a></li>
+<li><a class="index-link" href="#section-1-4-outcome-2">decide to what extent conclusions can be generalised</a></li>
+<li><a class="index-link" href="#section-1-4-outcome-3">work with different types of bivariate data</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-1-5"><span class="code">1.5</span> <span>Finding, collecting and organising data</span></a>
+  <details class="index-group" name="index-statistics-and-probability"><summary aria-label="Learning outcomes in 1.5 Finding, collecting and organising data" title="Learning outcomes in 1.5 Finding, collecting and organising data"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-1-5-outcome-1">select a sample (Simple Random Sample)</a></li>
+<li><a class="index-link" href="#section-1-5-outcome-2">recognise the importance of representativeness so as to avoid biased samples</a></li>
+<li><a class="index-link" href="#section-1-5-outcome-3">discuss different types of studies: sample surveys, observational studies and designed experiments</a></li>
+<li><a class="index-link" href="#section-1-5-outcome-4">design a plan and collect data on the basis of above knowledge</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-1-6"><span class="code">1.6</span> <span>Representing data graphically and numerically</span></a>
+  <details class="index-group" name="index-statistics-and-probability"><summary aria-label="Learning outcomes in 1.6 Representing data graphically and numerically" title="Learning outcomes in 1.6 Representing data graphically and numerically"></summary>
+    <ul class="index-list" role="list">
+<li class="index-branch"><a class="index-link branch-link" href="#section-1-6-graphical">Graphical</a>
+  <details class="index-group" name="index-section-1-6"><summary aria-label="Learning outcomes in Graphical" title="Learning outcomes in Graphical"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-1-6-outcome-1">describe the sample (both univariate and bivariate data) by selecting appropriate graphical or numerical methods</a></li>
+<li><a class="index-link" href="#section-1-6-outcome-2">explore the distribution of data, including concepts of symmetry and skewness</a></li>
+<li><a class="index-link" href="#section-1-6-outcome-3">compare data sets using appropriate displays including back-to-back stem and leaf plots</a></li>
+<li><a class="index-link" href="#section-1-6-outcome-4">determine the relationship between variables using scatterplots</a></li>
+<li><a class="index-link" href="#section-1-6-outcome-5">recognise that  correlation is a value from -1 to +1 and that it measures the extent of the linear relationship between two variables</a></li>
+<li><a class="index-link" href="#section-1-6-outcome-6">match correlation coefficient values to appropriate scatterplots</a></li>
+<li><a class="index-link" href="#section-1-6-outcome-7">understand that correlation does not imply causality</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link" href="#section-1-6-numerical">Numerical</a>
+  <details class="index-group" name="index-section-1-6"><summary aria-label="Learning outcomes in Numerical" title="Learning outcomes in Numerical"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-1-6-outcome-8">recognise standard deviation and interquartile range as measures of variability</a></li>
+<li><a class="index-link" href="#section-1-6-outcome-9">use a calculator to calculate standard deviation</a></li>
+<li><a class="index-link" href="#section-1-6-outcome-10">find quartiles and the interquartile range</a></li>
+<li><a class="index-link" href="#section-1-6-outcome-11">use the interquartile range appropriately when analysing data</a></li>
+<li><a class="index-link" href="#section-1-6-outcome-12">recognise the existence of outliers</a></li>
+    </ul>
+  </details>
+</li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-1-7"><span class="code">1.7</span> <span>Analysing, interpreting and drawing inferences from data</span></a>
+  <details class="index-group" name="index-statistics-and-probability"><summary aria-label="Learning outcomes in 1.7 Analysing, interpreting and drawing inferences from data" title="Learning outcomes in 1.7 Analysing, interpreting and drawing inferences from data"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-1-7-outcome-1">recognise how sampling variability influences the use of sample information to make statements about the population</a></li>
+<li><a class="index-link" href="#section-1-7-outcome-2">use appropriate tools to describe variability drawing inferences about the population from the sample</a></li>
+<li><a class="index-link" href="#section-1-7-outcome-3">interpret the analysis and relate the interpretation to the original question</a></li>
+<li><a class="index-link" href="#section-1-7-outcome-4">interpret a histogram in terms of distribution of data</a></li>
+<li><a class="index-link" href="#section-1-7-outcome-5">make decisions based on the empirical rule</a></li>
+<li><a class="index-link" href="#section-1-7-outcome-6">recognise the concept of a hypothesis test</a></li>
+<li><a class="index-link" href="#section-1-7-outcome-7">calculate the margin of error (<span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 9 15" style="width:1.0000em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#margin-of-error" width="9" height="15"/></svg><math xmlns="http://www.w3.org/1998/Math/MathML" class="math-text"><mfrac><mn>1</mn><msqrt><mi>n</mi></msqrt></mfrac></math></span>) for a population proportion*</a></li>
+<li><a class="index-link" href="#section-1-7-outcome-8">conduct a hypothesis test on a population proportion using the margin of error</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link" href="#statistics-and-probability-common">At each syllabus level students should be able to</a>
+  <details class="index-group" name="index-statistics-and-probability"><summary aria-label="Learning outcomes for At each syllabus level students should be able to" title="Learning outcomes for At each syllabus level students should be able to"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#statistics-and-probability-common-outcome-1">explore patterns and formulate conjectures</a></li>
+<li><a class="index-link" href="#statistics-and-probability-common-outcome-2">explain findings</a></li>
+<li><a class="index-link" href="#statistics-and-probability-common-outcome-3">justify conclusions</a></li>
+<li><a class="index-link" href="#statistics-and-probability-common-outcome-4">communicate mathematics verbally and in written form</a></li>
+<li><a class="index-link" href="#statistics-and-probability-common-outcome-5">apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</a></li>
+<li><a class="index-link" href="#statistics-and-probability-common-outcome-6">analyse information presented verbally and translate it into mathematical form</a></li>
+<li><a class="index-link" href="#statistics-and-probability-common-outcome-7">devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</a></li>
+    </ul>
+  </details>
+</li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#geometry-and-trigonometry"><span class="nav-number">2</span> <span>Geometry and Trigonometry</span></a>
+  <details class="index-group" name="index-strands"><summary aria-label="Topics in 2 Geometry and Trigonometry" title="Topics in 2 Geometry and Trigonometry"></summary>
+    <ul class="index-list" role="list">
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-2-1"><span class="code">2.1</span> <span>Synthetic geometry</span></a>
+  <details class="index-group" name="index-geometry-and-trigonometry"><summary aria-label="Learning outcomes in 2.1 Synthetic geometry" title="Learning outcomes in 2.1 Synthetic geometry"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-2-1-outcome-1">perform constructions <b>16-21</b> (see <i>Geometry for Post-primary School</i> <i>Mathematics</i>)</a></li>
+<li><a class="index-link" href="#section-2-1-outcome-2">use the following terms related to logic and deductive reasoning: theorem, proof, axiom, corollary, converse, implies</a></li>
+<li><a class="index-link" href="#section-2-1-outcome-3">investigate theorems 7, 8, 11, 12, 13, 16, 17, 18, 20, 21 and corollary 6 (see Geometry for Post-primary School Mathematics) and use them to solve problems</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-2-2"><span class="code">2.2</span> <span>Co-ordinate geometry</span></a>
+  <details class="index-group" name="index-geometry-and-trigonometry"><summary aria-label="Learning outcomes in 2.2 Co-ordinate geometry" title="Learning outcomes in 2.2 Co-ordinate geometry"></summary>
+    <ul class="index-list" role="list">
+<li class="index-branch"><a class="index-link branch-link" href="#section-2-2-outcome-1">use slopes to show that two lines are</a>
+  <details class="index-group" name="index-section-2-2"><summary aria-label="Sub-points for use slopes to show that two lines are" title="Sub-points for use slopes to show that two lines are"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-2-2-outcome-1-part-1">parallel</a></li>
+<li><a class="index-link" href="#section-2-2-outcome-1-part-2">perpendicular</a></li>
+    </ul>
+  </details>
+</li>
+<li><a class="index-link" href="#section-2-2-outcome-2">recognise the fact that the relationship <i>ax</i> + <i>by</i> + <i>c</i> = 0 is linear</a></li>
+<li><a class="index-link" href="#section-2-2-outcome-3">solve problems involving slopes of lines</a></li>
+<li><a class="index-link" href="#section-2-2-outcome-4">calculate the area of a triangle</a></li>
+<li><a class="index-link" href="#section-2-2-outcome-5">recognise that (<i>x-h</i>)<sup>2</sup> + (<i>y-k</i>)<sup>2</sup> = <i>r</i><sup>2</sup> represents the relationship between the <i>x</i> and <i>y </i>co-ordinates of points on a circle with centre (<i>h, k</i>) and radius <i>r</i></a></li>
+<li><a class="index-link" href="#section-2-2-outcome-6">solve problems involving a line and a circle with centre (0, 0)</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-2-3"><span class="code">2.3</span> <span>Trigonometry</span></a>
+  <details class="index-group" name="index-geometry-and-trigonometry"><summary aria-label="Learning outcomes in 2.3 Trigonometry" title="Learning outcomes in 2.3 Trigonometry"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-2-3-outcome-1">use of the theorem of Pythagoras to solve problems (2D only)</a></li>
+<li><a class="index-link" href="#section-2-3-outcome-2">use trigonometry to calculate the area of a triangle</a></li>
+<li><a class="index-link" href="#section-2-3-outcome-3">solve problems using  the sine and cosine rules (2D)</a></li>
+<li><a class="index-link" href="#section-2-3-outcome-4">define sin <i>θ</i> and cos <i>θ</i> for all values of <i>θ</i></a></li>
+<li><a class="index-link" href="#section-2-3-outcome-5">define tan <i>θ</i></a></li>
+<li><a class="index-link" href="#section-2-3-outcome-6">solve problems involving the area of a sector of a circle and the length of an arc</a></li>
+<li><a class="index-link" href="#section-2-3-outcome-7">work with trigonometric ratios in surd form</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-2-4"><span class="code">2.4</span> <span>Transformation geometry, enlargements</span></a>
+  <details class="index-group" name="index-geometry-and-trigonometry"><summary aria-label="Learning outcomes in 2.4 Transformation geometry, enlargements" title="Learning outcomes in 2.4 Transformation geometry, enlargements"></summary>
+    <ul class="index-list" role="list">
+<li class="index-branch"><a class="index-link branch-link" href="#section-2-4-outcome-1">investigate enlargements and their effect on area, paying attention to</a>
+  <details class="index-group" name="index-section-2-4"><summary aria-label="Sub-points for investigate enlargements and their effect on area, paying attention to" title="Sub-points for investigate enlargements and their effect on area, paying attention to"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-2-4-outcome-1-part-1">centre of enlargement</a></li>
+<li><a class="index-link" href="#section-2-4-outcome-1-part-2">scale factor <i>k</i> where 0&lt;<i>k</i>&lt;1, <i>k</i>&gt;1 <i>k</i> ∈ <b>Q</b></a></li>
+    </ul>
+  </details>
+</li>
+<li><a class="index-link" href="#section-2-4-outcome-2">solve problems involving enlargements</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link" href="#geometry-and-trigonometry-common">At each syllabus level students should be able to</a>
+  <details class="index-group" name="index-geometry-and-trigonometry"><summary aria-label="Learning outcomes for At each syllabus level students should be able to" title="Learning outcomes for At each syllabus level students should be able to"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#geometry-and-trigonometry-common-outcome-1">explore patterns and formulate conjectures</a></li>
+<li><a class="index-link" href="#geometry-and-trigonometry-common-outcome-2">explain findings</a></li>
+<li><a class="index-link" href="#geometry-and-trigonometry-common-outcome-3">justify conclusions</a></li>
+<li><a class="index-link" href="#geometry-and-trigonometry-common-outcome-4">communicate mathematics verbally and in written form</a></li>
+<li><a class="index-link" href="#geometry-and-trigonometry-common-outcome-5">apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</a></li>
+<li><a class="index-link" href="#geometry-and-trigonometry-common-outcome-6">analyse information presented verbally and translate it into mathematical form</a></li>
+<li><a class="index-link" href="#geometry-and-trigonometry-common-outcome-7">devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</a></li>
+    </ul>
+  </details>
+</li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#number"><span class="nav-number">3</span> <span>Number</span></a>
+  <details class="index-group" name="index-strands"><summary aria-label="Topics in 3 Number" title="Topics in 3 Number"></summary>
+    <ul class="index-list" role="list">
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-3-1"><span class="code">3.1</span> <span>Number systems</span></a>
+  <details class="index-group" name="index-number"><summary aria-label="Learning outcomes in 3.1 Number systems" title="Learning outcomes in 3.1 Number systems"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-3-1-outcome-1">recognise irrational numbers and appreciate that <b>R </b>≠<b> Q</b></a></li>
+<li><a class="index-link" href="#section-3-1-outcome-2">work with irrational numbers</a></li>
+<li class="index-branch"><a class="index-link branch-link" href="#section-3-1-outcome-3">revisit the operations of addition, multiplication, subtraction and division in the following domains:</a>
+  <details class="index-group" name="index-section-3-1"><summary aria-label="Sub-points for revisit the operations of addition, multiplication, subtraction and division in the following domains:" title="Sub-points for revisit the operations of addition, multiplication, subtraction and division in the following domains:"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-3-1-outcome-3-part-1"><b>N</b> of natural numbers</a></li>
+<li><a class="index-link" href="#section-3-1-outcome-3-part-2"><b>Z</b> of integers</a></li>
+<li><a class="index-link" href="#section-3-1-outcome-3-part-3"><b>Q</b> of rational numbers</a></li>
+<li><a class="index-link" href="#section-3-1-outcome-3-part-4"><b>R</b> of real numbers</a></li>
+<li><a class="index-link" href="#section-3-1-outcome-3-qualifier-1">and represent these numbers on a number line</a></li>
+    </ul>
+  </details>
+</li>
+<li><a class="index-link" href="#section-3-1-outcome-4">investigate the operations of addition, multiplication, subtraction and division with complex numbers <b>C</b> in rectangular form a+ib</a></li>
+<li><a class="index-link" href="#section-3-1-outcome-5">illustrate complex numbers on an Argand diagram</a></li>
+<li><a class="index-link" href="#section-3-1-outcome-6">interpret the modulus as distance from the origin on an Argand diagram and calculate the complex conjugate</a></li>
+<li><a class="index-link" href="#section-3-1-outcome-7">develop decimals as special equivalent fractions strengthening the connection between these numbers and fraction and place-value understanding</a></li>
+<li><a class="index-link" href="#section-3-1-outcome-8">consolidate their understanding of factors, multiples, prime numbers in <b>N</b></a></li>
+<li><a class="index-link" href="#section-3-1-outcome-9">express numbers in terms of their prime factors</a></li>
+<li><a class="index-link" href="#section-3-1-outcome-10">appreciate  the order of operations, including brackets</a></li>
+<li><a class="index-link" href="#section-3-1-outcome-11">express non-zero positive rational numbers in the form <i>a</i> x10<sup><i>n</i></sup>, where <i>n</i> ∈ <b>Z</b> and 1 ≤ <i>a</i> &lt; 10 and perform arithmetic operations on numbers in this form</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-3-1-continued"><span class="code">3.1</span> <span>Number systems (continued)</span></a>
+  <details class="index-group" name="index-number"><summary aria-label="Learning outcomes in 3.1 Number systems (continued)" title="Learning outcomes in 3.1 Number systems (continued)"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-3-1-continued-outcome-1">appreciate that processes can generate sequences of numbers or objects</a></li>
+<li><a class="index-link" href="#section-3-1-continued-outcome-2">investigate patterns among these sequences</a></li>
+<li><a class="index-link" href="#section-3-1-continued-outcome-3">use patterns to continue the sequence</a></li>
+<li><a class="index-link" href="#section-3-1-continued-outcome-4">generalise and explain patterns and relationships in algebraic form</a></li>
+<li><a class="index-link" href="#section-3-1-continued-outcome-5">recognise whether a sequence is arithmetic, geometric or neither</a></li>
+<li><a class="index-link" href="#section-3-1-continued-outcome-6">find the sum to <i>n</i> terms of an arithmetic series</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-3-2"><span class="code">3.2</span> <span>Indices</span></a>
+  <details class="index-group" name="index-number"><summary aria-label="Learning outcomes in 3.2 Indices" title="Learning outcomes in 3.2 Indices"></summary>
+    <ul class="index-list" role="list">
+<li class="index-branch"><a class="index-link branch-link" href="#section-3-2-outcome-1">solve problems using the rules for indices (where <i>a, b</i> ∈ <b>R</b>; <i>p, q</i> ∈ <b>Q</b>; <i>a</i><sup><i>p</i></sup><i>, a</i><sup><i>q</i></sup> ∈ <b>Q</b>;<i> a, b </i>≠ <b>0</b>):</a>
+  <details class="index-group" name="index-section-3-2"><summary aria-label="Sub-points for solve problems using the rules for indices (where a, b ∈ R; p, q ∈ Q; ap, aq ∈ Q; a, b ≠ 0):" title="Sub-points for solve problems using the rules for indices (where a, b ∈ R; p, q ∈ Q; ap, aq ∈ Q; a, b ≠ 0):"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-3-2-outcome-1-part-1"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 49 11" style="width:5.4444em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-1" width="49" height="11"/></svg><math xmlns="http://www.w3.org/1998/Math/MathML" class="math-text"><mrow><msup><mi>a</mi><mi>p</mi></msup><msup><mi>a</mi><mi>q</mi></msup><mo>=</mo><msup><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mi>q</mi></mrow></msup></mrow></math></span></a></li>
+<li><a class="index-link" href="#section-3-2-outcome-1-part-2"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 39 24" style="width:4.3333em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-2" width="39" height="24"/></svg><math xmlns="http://www.w3.org/1998/Math/MathML" class="math-text"><mrow><mfrac><msup><mi>a</mi><mi>p</mi></msup><msup><mi>a</mi><mi>q</mi></msup></mfrac><mo>=</mo><msup><mi>a</mi><mrow><mi>p</mi><mo>-</mo><mi>q</mi></mrow></msup></mrow></math></span></a></li>
+<li><a class="index-link" href="#section-3-2-outcome-1-part-3"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 12" style="width:2.6667em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-3" width="24" height="12"/></svg><math xmlns="http://www.w3.org/1998/Math/MathML" class="math-text"><mrow><msup><mi>a</mi><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math></span></a></li>
+<li><a class="index-link" href="#section-3-2-outcome-1-part-4"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 45 11" style="width:5.0000em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-4" width="45" height="11"/></svg><math xmlns="http://www.w3.org/1998/Math/MathML" class="math-text"><mrow><msup><mrow><mo>(</mo><msup><mi>a</mi><mi>p</mi></msup><mo>)</mo></mrow><mi>q</mi></msup><mo>=</mo><msup><mi>a</mi><mrow><mi>p</mi><mi>q</mi></mrow></msup></mrow></math></span></a></li>
+<li><a class="index-link" href="#section-3-2-outcome-1-part-5"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 114 22" style="width:12.6667em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-5" width="114" height="22"/></svg><math xmlns="http://www.w3.org/1998/Math/MathML" class="math-text"><mrow><msup><mi>a</mi><mfrac><mn>1</mn><mi>q</mi></mfrac></msup><mo>=</mo><mroot><mi>a</mi><mi>q</mi></mroot><mi>q</mi><mo>∈</mo><mi mathvariant="bold">Z</mi><mo>,</mo><mrow><mi>q</mi><mo>≠</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></mrow></math></span></a></li>
+<li><a class="index-link" href="#section-3-2-outcome-1-part-6"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 141 19" style="width:15.6667em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-6" width="141" height="19"/></svg><math xmlns="http://www.w3.org/1998/Math/MathML" class="math-text"><mrow><msup><mi>a</mi><mfrac><mi>p</mi><mi>q</mi></mfrac></msup><mo>=</mo><mroot><msup><mi>a</mi><mi>p</mi></msup><mi>q</mi></mroot><mo>=</mo><msup><mrow><mo>(</mo><mroot><mi>a</mi><mi>q</mi></mroot><mo>)</mo></mrow><mi>p</mi></msup><mi>p</mi><mo>,</mo><mi>q</mi><mo>∈</mo><mi mathvariant="bold">Z</mi><mo>,</mo><mrow><mi>q</mi><mo>≠</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></mrow></math></span></a></li>
+<li><a class="index-link" href="#section-3-2-outcome-1-part-7"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 36 23" style="width:4.0000em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-7" width="36" height="23"/></svg><math xmlns="http://www.w3.org/1998/Math/MathML" class="math-text"><mrow><msup><mi>a</mi><mrow><mo>-</mo><mi>p</mi></mrow></msup><mo>=</mo><mfrac><mn>1</mn><msup><mi>a</mi><mi>p</mi></msup></mfrac></mrow></math></span></a></li>
+<li><a class="index-link" href="#section-3-2-outcome-1-part-8"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 52 12" style="width:5.7778em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-8" width="52" height="12"/></svg><math xmlns="http://www.w3.org/1998/Math/MathML" class="math-text"><mrow><msup><mrow><mo>(</mo><mrow><mi>a</mi><mi>b</mi></mrow><mo>)</mo></mrow><mi>p</mi></msup><mo>=</mo><msup><mi>a</mi><mi>p</mi></msup><msup><mi>b</mi><mi>p</mi></msup></mrow></math></span></a></li>
+<li><a class="index-link" href="#section-3-2-outcome-1-part-9"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 41 24" style="width:4.5556em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-9" width="41" height="24"/></svg><math xmlns="http://www.w3.org/1998/Math/MathML" class="math-text"><mrow><msup><mrow><mo>(</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>)</mo></mrow><mi>p</mi></msup><mo>=</mo><mfrac><msup><mi>a</mi><mi>p</mi></msup><msup><mi>b</mi><mi>p</mi></msup></mfrac></mrow></math></span></a></li>
+    </ul>
+  </details>
+</li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-3-3"><span class="code">3.3</span> <span>Arithmetic</span></a>
+  <details class="index-group" name="index-number"><summary aria-label="Learning outcomes in 3.3 Arithmetic" title="Learning outcomes in 3.3 Arithmetic"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-3-3-outcome-1">check a result by considering whether it is of the right order of magnitude and by working the problem backwards; round off a result</a></li>
+<li><a class="index-link" href="#section-3-3-outcome-2">accumulate error (by addition or subtraction only)</a></li>
+<li><a class="index-link" href="#section-3-3-outcome-3">make and justify estimates and approximations of calculations; calculate percentage error and tolerance</a></li>
+<li><a class="index-link" href="#section-3-3-outcome-4">calculate average rates of change (with respect to time)</a></li>
+<li class="index-branch"><a class="index-link branch-link" href="#section-3-3-outcome-5">solve problems that involve</a>
+  <details class="index-group" name="index-section-3-3"><summary aria-label="Sub-points for solve problems that involve" title="Sub-points for solve problems that involve"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-3-3-outcome-5-part-1">calculating cost price, selling price, loss, discount, mark up (profit as a % of cost price), margin (profit as a % of selling price)</a></li>
+<li><a class="index-link" href="#section-3-3-outcome-5-part-2">compound interest, depreciation (reducing balance method), income tax and net pay (including other deductions)</a></li>
+<li><a class="index-link" href="#section-3-3-outcome-5-part-3">costing: materials, labour and wastage</a></li>
+<li><a class="index-link" href="#section-3-3-outcome-5-part-4">metric system; change of units; everyday imperial units (conversion factors provided for imperial units)</a></li>
+    </ul>
+  </details>
+</li>
+<li><a class="index-link" href="#section-3-3-outcome-6">make estimates of measures in the physical world around them</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-3-4"><span class="code">3.4</span> <span>Length, area and volume</span></a>
+  <details class="index-group" name="index-number"><summary aria-label="Learning outcomes in 3.4 Length, area and volume" title="Learning outcomes in 3.4 Length, area and volume"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-3-4-outcome-1">investigate the nets of prisms, cylinders and cones</a></li>
+<li><a class="index-link" href="#section-3-4-outcome-2">solve problems involving the length of the perimeter and the area of plane figures: disc, triangle, rectangle, square, parallelogram, trapezium, sectors of discs, and figures made from combinations of these</a></li>
+<li><a class="index-link" href="#section-3-4-outcome-3">solve problems involving surface area and volume of the following solid figures: rectangular block, cylinder, right cone, triangular-based prism (right angle, isosceles and equilateral), sphere, hemisphere, and solids made from combinations of these</a></li>
+<li><a class="index-link" href="#section-3-4-outcome-4">use the trapezoidal rule to approximate area</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link" href="#number-common">At each syllabus level students should be able to</a>
+  <details class="index-group" name="index-number"><summary aria-label="Learning outcomes for At each syllabus level students should be able to" title="Learning outcomes for At each syllabus level students should be able to"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#number-common-outcome-1">explore patterns and formulate conjectures</a></li>
+<li><a class="index-link" href="#number-common-outcome-2">explain findings</a></li>
+<li><a class="index-link" href="#number-common-outcome-3">justify conclusions</a></li>
+<li><a class="index-link" href="#number-common-outcome-4">communicate mathematics verbally and in written form</a></li>
+<li><a class="index-link" href="#number-common-outcome-5">apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</a></li>
+<li><a class="index-link" href="#number-common-outcome-6">analyse information presented verbally and translate it into mathematical form</a></li>
+<li><a class="index-link" href="#number-common-outcome-7">devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</a></li>
+    </ul>
+  </details>
+</li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#algebra"><span class="nav-number">4</span> <span>Algebra</span></a>
+  <details class="index-group" name="index-strands"><summary aria-label="Topics in 4 Algebra" title="Topics in 4 Algebra"></summary>
+    <ul class="index-list" role="list">
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-4-1"><span class="code">4.1</span> <span>Expressions</span></a>
+  <details class="index-group" name="index-algebra"><summary aria-label="Learning outcomes in 4.1 Expressions" title="Learning outcomes in 4.1 Expressions"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-4-1-outcome-1">evaluate expressions given the value of the variables</a></li>
+<li><a class="index-link" href="#section-4-1-outcome-2">expand and re-group expressions</a></li>
+<li><a class="index-link" href="#section-4-1-outcome-3">factorise expressions of order 2</a></li>
+<li class="index-branch"><a class="index-link branch-link" href="#section-4-1-outcome-4">add and subtract expressions of the form</a>
+  <details class="index-group" name="index-section-4-1"><summary aria-label="Sub-points for add and subtract expressions of the form" title="Sub-points for add and subtract expressions of the form"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-4-1-outcome-4-part-1">(<i>ax</i>+<i>by</i>+<i>c</i>) ±…± (<i>dx</i>+<i>ey</i>+<i>f</i>)</a></li>
+<li><a class="index-link" href="#section-4-1-outcome-4-part-2">(<i>ax</i><sup><i>2</i></sup>+<i>bx</i>+<i>c</i>) ±…± (<i>dx</i><sup><i>2</i></sup>+<i>ex</i>+<i>f</i>) where <i>a,b,c,d,e,f </i>∈ <b>Z</b></a></li>
+<li><a class="index-link" href="#section-4-1-outcome-4-part-3"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 77 22" style="width:8.5556em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#expression-fractions" width="77" height="22"/></svg><math xmlns="http://www.w3.org/1998/Math/MathML" class="math-text"><mrow><mfrac><mi>a</mi><mrow><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow></mfrac><mo>±</mo><mfrac><mi>p</mi><mrow><mi>q</mi><mi>x</mi><mo>+</mo><mi>r</mi></mrow></mfrac></mrow></math></span></a></li>
+<li><a class="index-link" href="#section-4-1-outcome-4-qualifier-1">where <i>a,b,c,p,q,r</i> ∈ <b>Z</b></a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link" href="#section-4-1-outcome-5">use the associative and distributive properties to simplify expressions of the form</a>
+  <details class="index-group" name="index-section-4-1"><summary aria-label="Sub-points for use the associative and distributive properties to simplify expressions of the form" title="Sub-points for use the associative and distributive properties to simplify expressions of the form"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-4-1-outcome-5-part-1"><i>a</i>(<i>bx</i>±<i>cy</i>±<i>d</i>) ±…± <i>e</i>(<i>fx</i>±<i>gy</i>±<i>h</i>)</a></li>
+<li><a class="index-link" href="#section-4-1-outcome-5-qualifier-1">where <i>a, b, c, d, e, f, g, h</i> ∈ <b>Z</b></a></li>
+<li><a class="index-link" href="#section-4-1-outcome-5-part-2">(<i>x</i>±<i>y</i>)(<i>w</i>±<i>z</i>)</a></li>
+    </ul>
+  </details>
+</li>
+<li><a class="index-link" href="#section-4-1-outcome-6">rearrange formulae</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-4-2"><span class="code">4.2</span> <span>Solving equations</span></a>
+  <details class="index-group" name="index-algebra"><summary aria-label="Learning outcomes in 4.2 Solving equations" title="Learning outcomes in 4.2 Solving equations"></summary>
+    <ul class="index-list" role="list">
+<li class="index-branch"><a class="index-link branch-link" href="#section-4-2-outcome-1">select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to equations of the form:</a>
+  <details class="index-group" name="index-section-4-2"><summary aria-label="Sub-points for select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to equations of the form:" title="Sub-points for select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to equations of the form:"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-4-2-outcome-1-part-1"><i>f(x) = g(x), </i>with <i>f(x) = ax+b,</i> <i>g(x) = cx+d</i> where <i>a, b, c, d</i> ∈ <b>Q</b></a></li>
+<li><a class="index-link" href="#section-4-2-outcome-1-part-2"><i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>) with <i>f</i>(<i>x</i>) = <span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 21" style="width:8.8889em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#equation-fractions" width="80" height="21"/></svg><math xmlns="http://www.w3.org/1998/Math/MathML" class="math-text"><mrow><mrow><mfrac><mi>a</mi><mrow><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow></mfrac><mo>±</mo><mfrac><mi>p</mi><mrow><mi>q</mi><mi>x</mi><mo>+</mo><mi>r</mi></mrow></mfrac></mrow><mo>;</mo></mrow></math></span> <i>g</i>(<i>x</i>) = <span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 19 19" style="width:2.1111em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#equation-constant" width="19" height="19"/></svg><math xmlns="http://www.w3.org/1998/Math/MathML" class="math-text"><mfrac><mi>e</mi><mi>f</mi></mfrac></math></span> where <i>a, b, c, e, f, p, q, r</i> ∈ <b>Z</b></a></li>
+<li><a class="index-link" href="#section-4-2-outcome-1-part-3"><i>f</i>(<i>x</i>) =<i> k</i>   with <i>f</i>(<i>x</i>) = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i> (and not necessarily factorisable) where <i>a, b, c </i>∈ <b>Q</b></a></li>
+<li><a class="index-link" href="#section-4-2-outcome-1-qualifier-1">and interpret the results</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link" href="#section-4-2-outcome-2">select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to</a>
+  <details class="index-group" name="index-section-4-2"><summary aria-label="Sub-points for select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to" title="Sub-points for select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-4-2-outcome-2-part-1">simultaneous linear equations with two unknowns and interpret the results</a></li>
+<li><a class="index-link" href="#section-4-2-outcome-2-part-2">one linear equation and one equation of order 2 with two unknowns (restricted to the case where either the coefficient of <i>x</i> or the coefficient of <i>y</i> is ± 1 in the linear equation) and interpret the results</a></li>
+    </ul>
+  </details>
+</li>
+<li><a class="index-link" href="#section-4-2-outcome-3">form quadratic equations given whole number roots</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-4-3"><span class="code">4.3</span> <span>Inequalities</span></a>
+  <details class="index-group" name="index-algebra"><summary aria-label="Learning outcomes in 4.3 Inequalities" title="Learning outcomes in 4.3 Inequalities"></summary>
+    <ul class="index-list" role="list">
+<li class="index-branch"><a class="index-link branch-link" href="#section-4-3-outcome-1">select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to inequalities of the form:</a>
+  <details class="index-group" name="index-section-4-3"><summary aria-label="Sub-points for select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to inequalities of the form:" title="Sub-points for select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to inequalities of the form:"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-4-3-outcome-1-part-1"><i>g</i>(<i>x</i>) ≤ <i>k</i>,  <i>g</i>(<i>x</i>) ≥ <i>k</i>,</a></li>
+<li><a class="index-link" href="#section-4-3-outcome-1-part-2"><i>g</i>(<i>x</i>) &lt;<i> k</i>,  <i>g</i>(<i>x</i>) &gt; <i>k</i>, where <i>g</i>(<i>x</i>) = <i>ax</i> + <i>b</i> and <i>a</i>, <i>b</i>, <i>k</i> ∈ <b>Q</b></a></li>
+    </ul>
+  </details>
+</li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-4-4"><span class="code">4.4</span> <span>Complex Numbers</span></a>
+  <details class="index-group" name="index-algebra"><summary aria-label="Learning outcomes in 4.4 Complex Numbers" title="Learning outcomes in 4.4 Complex Numbers"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-3-1" data-reference>See strand 3, section 3.1</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link" href="#algebra-common">At each syllabus level students should be able to</a>
+  <details class="index-group" name="index-algebra"><summary aria-label="Learning outcomes for At each syllabus level students should be able to" title="Learning outcomes for At each syllabus level students should be able to"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#algebra-common-outcome-1">explore patterns and formulate conjectures</a></li>
+<li><a class="index-link" href="#algebra-common-outcome-2">explain findings</a></li>
+<li><a class="index-link" href="#algebra-common-outcome-3">justify conclusions</a></li>
+<li><a class="index-link" href="#algebra-common-outcome-4">communicate mathematics verbally and in written form</a></li>
+<li><a class="index-link" href="#algebra-common-outcome-5">apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</a></li>
+<li><a class="index-link" href="#algebra-common-outcome-6">analyse information presented verbally and translate it into mathematical form</a></li>
+<li><a class="index-link" href="#algebra-common-outcome-7">devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</a></li>
+    </ul>
+  </details>
+</li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#functions"><span class="nav-number">5</span> <span>Functions</span></a>
+  <details class="index-group" name="index-strands"><summary aria-label="Topics in 5 Functions" title="Topics in 5 Functions"></summary>
+    <ul class="index-list" role="list">
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-5-1"><span class="code">5.1</span> <span>Functions</span></a>
+  <details class="index-group" name="index-functions"><summary aria-label="Learning outcomes in 5.1 Functions" title="Learning outcomes in 5.1 Functions"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-5-1-outcome-1">recognise that a function assigns a unique output to a given input</a></li>
+<li><a class="index-link" href="#section-5-1-outcome-2">form composite functions</a></li>
+<li class="index-branch"><a class="index-link branch-link" href="#section-5-1-outcome-3">graph functions of the form</a>
+  <details class="index-group" name="index-section-5-1"><summary aria-label="Sub-points for graph functions of the form" title="Sub-points for graph functions of the form"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-5-1-outcome-3-part-1"><i>ax</i>+<i>b</i>  where <i>a,b</i> ∈ <b>Q</b>, <i>x</i> ∈ <b>R</b></a></li>
+<li><a class="index-link" href="#section-5-1-outcome-3-part-2"><i>ax</i><sup><i>2</i></sup>+<i>bx </i>+<i> c</i> where <i>a, b, c</i> ∈ <b>Z</b> , <i>x</i> ∈ <b>R</b></a></li>
+<li><a class="index-link" href="#section-5-1-outcome-3-part-3"><i>ax</i><sup>3</sup>+<i>bx</i><sup>2</sup> + <i>cx</i>+<i>d</i> where <i>a,b,c,d</i> ∈ <b>Z</b>, <i>x</i> ∈ <b>R</b></a></li>
+<li><a class="index-link" href="#section-5-1-outcome-3-part-4"><i>ab</i><sup><i>x</i></sup> where <i>a</i> ∈ <b>N</b>, <i> b, x</i> ∈ <b>R</b></a></li>
+    </ul>
+  </details>
+</li>
+<li><a class="index-link" href="#section-5-1-outcome-4">interpret equations of the form <i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>) as a comparison of the above functions</a></li>
+<li class="index-branch"><a class="index-link branch-link" href="#section-5-1-outcome-5">use graphical methods to find approximate solutions to</a>
+  <details class="index-group" name="index-section-5-1"><summary aria-label="Sub-points for use graphical methods to find approximate solutions to" title="Sub-points for use graphical methods to find approximate solutions to"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-5-1-outcome-5-part-1"><i>f</i>(<i>x</i>) = 0</a></li>
+<li><a class="index-link" href="#section-5-1-outcome-5-part-2">f(<i>x</i>) = <i>k</i></a></li>
+<li><a class="index-link" href="#section-5-1-outcome-5-part-3"><i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>)</a></li>
+<li><a class="index-link" href="#section-5-1-outcome-5-qualifier-1">where <i>f</i>(<i>x</i>) and <i>g</i>(<i>x</i>) are of the above form, or where graphs of <i>f</i>(<i>x</i>) and<i> g</i>(<i>x</i>) are provided</a></li>
+    </ul>
+  </details>
+</li>
+<li><a class="index-link" href="#section-5-1-outcome-6">investigate the concept of the limit of a function</a></li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link index-numbered" href="#section-5-2"><span class="code">5.2</span> <span>Calculus</span></a>
+  <details class="index-group" name="index-functions"><summary aria-label="Learning outcomes in 5.2 Calculus" title="Learning outcomes in 5.2 Calculus"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-5-2-outcome-1">find first and second derivatives of linear, quadratic and cubic functions by rule</a></li>
+<li><a class="index-link" href="#section-5-2-outcome-2">associate derivatives with slopes and tangent lines</a></li>
+<li class="index-branch"><a class="index-link branch-link" href="#section-5-2-outcome-3">apply differentiation to</a>
+  <details class="index-group" name="index-section-5-2"><summary aria-label="Sub-points for apply differentiation to" title="Sub-points for apply differentiation to"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#section-5-2-outcome-3-part-1">rates of change</a></li>
+<li><a class="index-link" href="#section-5-2-outcome-3-part-2">maxima and minima</a></li>
+<li><a class="index-link" href="#section-5-2-outcome-3-part-3">curve sketching</a></li>
+    </ul>
+  </details>
+</li>
+    </ul>
+  </details>
+</li>
+<li class="index-branch"><a class="index-link branch-link" href="#functions-common">At each syllabus level students should be able to</a>
+  <details class="index-group" name="index-functions"><summary aria-label="Learning outcomes for At each syllabus level students should be able to" title="Learning outcomes for At each syllabus level students should be able to"></summary>
+    <ul class="index-list" role="list">
+<li><a class="index-link" href="#functions-common-outcome-1">explore patterns and formulate conjectures</a></li>
+<li><a class="index-link" href="#functions-common-outcome-2">explain findings</a></li>
+<li><a class="index-link" href="#functions-common-outcome-3">justify conclusions</a></li>
+<li><a class="index-link" href="#functions-common-outcome-4">communicate mathematics verbally and in written form</a></li>
+<li><a class="index-link" href="#functions-common-outcome-5">apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</a></li>
+<li><a class="index-link" href="#functions-common-outcome-6">analyse information presented verbally and translate it into mathematical form</a></li>
+<li><a class="index-link" href="#functions-common-outcome-7">devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</a></li>
+    </ul>
+  </details>
+</li>
+    </ul>
+  </details>
+</li>
         </ol>
       </details>
     </nav>
     <main id="outcomes" tabindex="-1">
       <section class="strand" id="statistics-and-probability" aria-labelledby="strand-1-title" tabindex="-1">
         <h2 id="strand-1-title"><span class="strand-label">Strand 1:</span> Statistics and Probability</h2>
-<details class="common"><summary>At each syllabus level students should be able to</summary>
+<details class="common" id="statistics-and-probability-common" tabindex="-1"><summary>At each syllabus level students should be able to</summary>
 <ul class="subitems">
-  <li>explore patterns and formulate conjectures</li>
-  <li>explain findings</li>
-  <li>justify conclusions</li>
-  <li>communicate mathematics verbally and in written form</li>
-  <li>apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</li>
-  <li>analyse information presented verbally and translate it into mathematical form</li>
-  <li>devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</li>
+  <li id="statistics-and-probability-common-outcome-1" tabindex="-1">explore patterns and formulate conjectures</li>
+  <li id="statistics-and-probability-common-outcome-2" tabindex="-1">explain findings</li>
+  <li id="statistics-and-probability-common-outcome-3" tabindex="-1">justify conclusions</li>
+  <li id="statistics-and-probability-common-outcome-4" tabindex="-1">communicate mathematics verbally and in written form</li>
+  <li id="statistics-and-probability-common-outcome-5" tabindex="-1">apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</li>
+  <li id="statistics-and-probability-common-outcome-6" tabindex="-1">analyse information presented verbally and translate it into mathematical form</li>
+  <li id="statistics-and-probability-common-outcome-7" tabindex="-1">devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</li>
 </ul></details>
         <p class="column-heading">Students working at OL should be able to</p>
-        <section class="topic" id="section-1-1" data-source-page="17">
+        <section class="topic" id="section-1-1" data-source-page="17" tabindex="-1">
           <span class="anchor" id="counting-arrangements" aria-hidden="true"></span>
           <span class="anchor" id="page=2" aria-hidden="true"></span>
           <h3 id="SP1"><span class="code">1.1</span> <span>Counting</span></h3>
 <ul class="outcome-list">
-  <li>count the arrangements of n distinct objects (<i>n</i>!)
+  <li id="section-1-1-outcome-1" tabindex="-1">count the arrangements of n distinct objects (<i>n</i>!)
   </li>
-  <li>count the number of ways of arranging r objects from <i>n</i> distinct objects
+  <li id="section-1-1-outcome-2" tabindex="-1">count the number of ways of arranging r objects from <i>n</i> distinct objects
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-1-2" data-source-page="17">
+        <section class="topic" id="section-1-2" data-source-page="17" tabindex="-1">
           <h3 id="SP2"><span class="code">1.2</span> <span>Concepts of probability</span></h3>
 <ul class="outcome-list">
-  <li>use set theory to discuss experiments, outcomes, sample spaces
+  <li id="section-1-2-outcome-1" tabindex="-1">use set theory to discuss experiments, outcomes, sample spaces
   </li>
-  <li>discuss basic rules of probability (AND/OR, mutually exclusive) through the use of Venn diagrams
+  <li id="section-1-2-outcome-2" tabindex="-1">discuss basic rules of probability (AND/OR, mutually exclusive) through the use of Venn diagrams
   </li>
-  <li>calculate expected value and understand that this does not need to be one of the outcomes
+  <li id="section-1-2-outcome-3" tabindex="-1">calculate expected value and understand that this does not need to be one of the outcomes
   </li>
-  <li>recognise the role of expected value in decision making and explore the issue of fair games
+  <li id="section-1-2-outcome-4" tabindex="-1">recognise the role of expected value in decision making and explore the issue of fair games
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-1-3" data-source-page="17">
+        <section class="topic" id="section-1-3" data-source-page="17" tabindex="-1">
           <h3 id="SP3"><span class="code">1.3</span> <span>Outcomes of random processes</span></h3>
 <ul class="outcome-list">
-  <li>find the probability that two independent events both occur
+  <li id="section-1-3-outcome-1" tabindex="-1">find the probability that two independent events both occur
   </li>
-  <li>apply an understanding of Bernoulli trials∗
+  <li id="section-1-3-outcome-2" tabindex="-1">apply an understanding of Bernoulli trials∗
   </li>
-  <li>solve problems involving up to 3 Bernoulli trials
+  <li id="section-1-3-outcome-3" tabindex="-1">solve problems involving up to 3 Bernoulli trials
   </li>
-  <li>calculate the probability that the 1<sup>st</sup> success occurs on the <i>n</i><sup>th</sup> Bernoulli trial where <i>n</i> is specified
+  <li id="section-1-3-outcome-4" tabindex="-1">calculate the probability that the 1<sup>st</sup> success occurs on the <i>n</i><sup>th</sup> Bernoulli trial where <i>n</i> is specified
   </li>
 </ul>
 <p class="source-note">∗ A Bernoulli trial is an experiment whose outcome is random and can be either of two possibilities: “success” or “failure”.</p>
         </section>
-        <section class="topic" id="section-1-4" data-source-page="17">
+        <section class="topic" id="section-1-4" data-source-page="17" tabindex="-1">
           <h3 id="SP4"><span class="code">1.4</span> <span>Statistical reasoning with an aim to becoming a statistically aware consumer</span></h3>
 <ul class="outcome-list">
-  <li>discuss populations and samples
+  <li id="section-1-4-outcome-1" tabindex="-1">discuss populations and samples
   </li>
-  <li>decide to what extent conclusions can be generalised
+  <li id="section-1-4-outcome-2" tabindex="-1">decide to what extent conclusions can be generalised
   </li>
-  <li>work with different types of bivariate data
+  <li id="section-1-4-outcome-3" tabindex="-1">work with different types of bivariate data
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-1-5" data-source-page="19">
+        <section class="topic" id="section-1-5" data-source-page="19" tabindex="-1">
           <h3 id="SP5"><span class="code">1.5</span> <span>Finding, collecting and organising data</span></h3>
 <ul class="outcome-list">
-  <li>select a sample (Simple Random Sample)
+  <li id="section-1-5-outcome-1" tabindex="-1">select a sample (Simple Random Sample)
   </li>
-  <li>recognise the importance of representativeness so as to avoid biased samples
+  <li id="section-1-5-outcome-2" tabindex="-1">recognise the importance of representativeness so as to avoid biased samples
   </li>
-  <li>discuss different types of studies: sample surveys, observational studies and designed experiments
+  <li id="section-1-5-outcome-3" tabindex="-1">discuss different types of studies: sample surveys, observational studies and designed experiments
   </li>
-  <li>design a plan and collect data on the basis of above knowledge
+  <li id="section-1-5-outcome-4" tabindex="-1">design a plan and collect data on the basis of above knowledge
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-1-6" data-source-page="19">
+        <section class="topic" id="section-1-6" data-source-page="19" tabindex="-1">
           <h3 id="SP6"><span class="code">1.6</span> <span>Representing data graphically and numerically</span></h3>
-<h4>Graphical</h4>
+<h4 id="section-1-6-graphical" tabindex="-1">Graphical</h4>
 <ul class="outcome-list">
-  <li>describe the sample (both univariate and bivariate data) by selecting appropriate graphical or numerical methods
+  <li id="section-1-6-outcome-1" tabindex="-1">describe the sample (both univariate and bivariate data) by selecting appropriate graphical or numerical methods
   </li>
-  <li>explore the distribution of data, including concepts of symmetry and skewness
+  <li id="section-1-6-outcome-2" tabindex="-1">explore the distribution of data, including concepts of symmetry and skewness
   </li>
-  <li>compare data sets using appropriate displays including back-to-back stem and leaf plots
+  <li id="section-1-6-outcome-3" tabindex="-1">compare data sets using appropriate displays including back-to-back stem and leaf plots
   </li>
-  <li>determine the relationship between variables using scatterplots
+  <li id="section-1-6-outcome-4" tabindex="-1">determine the relationship between variables using scatterplots
   </li>
-  <li>recognise that  correlation is a value from -1 to +1 and that it measures the extent of the linear relationship between two variables
+  <li id="section-1-6-outcome-5" tabindex="-1">recognise that  correlation is a value from -1 to +1 and that it measures the extent of the linear relationship between two variables
   </li>
-  <li>match correlation coefficient values to appropriate scatterplots
+  <li id="section-1-6-outcome-6" tabindex="-1">match correlation coefficient values to appropriate scatterplots
   </li>
-  <li>understand that correlation does not imply causality
+  <li id="section-1-6-outcome-7" tabindex="-1">understand that correlation does not imply causality
   </li>
 </ul>
-<h4>Numerical</h4>
+<h4 id="section-1-6-numerical" tabindex="-1">Numerical</h4>
 <ul class="outcome-list">
-  <li>recognise standard deviation and interquartile range as measures of variability
+  <li id="section-1-6-outcome-8" tabindex="-1">recognise standard deviation and interquartile range as measures of variability
   </li>
-  <li>use a calculator to calculate standard deviation
+  <li id="section-1-6-outcome-9" tabindex="-1">use a calculator to calculate standard deviation
   </li>
-  <li>find quartiles and the interquartile range
+  <li id="section-1-6-outcome-10" tabindex="-1">find quartiles and the interquartile range
   </li>
-  <li>use the interquartile range appropriately when analysing data
+  <li id="section-1-6-outcome-11" tabindex="-1">use the interquartile range appropriately when analysing data
   </li>
-  <li>recognise the existence of outliers
+  <li id="section-1-6-outcome-12" tabindex="-1">recognise the existence of outliers
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-1-7" data-source-page="21">
+        <section class="topic" id="section-1-7" data-source-page="21" tabindex="-1">
           <h3 id="SP7"><span class="code">1.7</span> <span>Analysing, interpreting and drawing inferences from data</span></h3>
 <ul class="outcome-list">
-  <li>recognise how sampling variability influences the use of sample information to make statements about the population
+  <li id="section-1-7-outcome-1" tabindex="-1">recognise how sampling variability influences the use of sample information to make statements about the population
   </li>
-  <li>use appropriate tools to describe variability drawing inferences about the population from the sample
+  <li id="section-1-7-outcome-2" tabindex="-1">use appropriate tools to describe variability drawing inferences about the population from the sample
   </li>
-  <li>interpret the analysis and relate the interpretation to the original question
+  <li id="section-1-7-outcome-3" tabindex="-1">interpret the analysis and relate the interpretation to the original question
   </li>
-  <li>interpret a histogram in terms of distribution of data
+  <li id="section-1-7-outcome-4" tabindex="-1">interpret a histogram in terms of distribution of data
   </li>
-  <li>make decisions based on the empirical rule
+  <li id="section-1-7-outcome-5" tabindex="-1">make decisions based on the empirical rule
   </li>
-  <li>recognise the concept of a hypothesis test
+  <li id="section-1-7-outcome-6" tabindex="-1">recognise the concept of a hypothesis test
   </li>
-  <li>calculate the margin of error (<span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 9 15" style="width:1.0000em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#margin-of-error" width="9" height="15"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><msqrt><mi>n</mi></msqrt></mfrac></math></span>) for a population proportion*
+  <li id="section-1-7-outcome-7" tabindex="-1">calculate the margin of error (<span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 9 15" style="width:1.0000em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#margin-of-error" width="9" height="15"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><msqrt><mi>n</mi></msqrt></mfrac></math></span>) for a population proportion*
   </li>
-  <li>conduct a hypothesis test on a population proportion using the margin of error
+  <li id="section-1-7-outcome-8" tabindex="-1">conduct a hypothesis test on a population proportion using the margin of error
   </li>
 </ul>
 <p class="source-note">* The margin of error referred to here is the maximum value of the radius of the 95% confidence interval.</p>
@@ -279,82 +746,82 @@
       </section>
       <section class="strand" id="geometry-and-trigonometry" aria-labelledby="strand-2-title" tabindex="-1">
         <h2 id="strand-2-title"><span class="strand-label">Strand 2:</span> Geometry and Trigonometry</h2>
-<details class="common"><summary>At each syllabus level students should be able to</summary>
+<details class="common" id="geometry-and-trigonometry-common" tabindex="-1"><summary>At each syllabus level students should be able to</summary>
 <ul class="subitems">
-  <li>explore patterns and formulate conjectures</li>
-  <li>explain findings</li>
-  <li>justify conclusions</li>
-  <li>communicate mathematics verbally and in written form</li>
-  <li>apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</li>
-  <li>analyse information presented verbally and translate it into mathematical form</li>
-  <li>devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</li>
+  <li id="geometry-and-trigonometry-common-outcome-1" tabindex="-1">explore patterns and formulate conjectures</li>
+  <li id="geometry-and-trigonometry-common-outcome-2" tabindex="-1">explain findings</li>
+  <li id="geometry-and-trigonometry-common-outcome-3" tabindex="-1">justify conclusions</li>
+  <li id="geometry-and-trigonometry-common-outcome-4" tabindex="-1">communicate mathematics verbally and in written form</li>
+  <li id="geometry-and-trigonometry-common-outcome-5" tabindex="-1">apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</li>
+  <li id="geometry-and-trigonometry-common-outcome-6" tabindex="-1">analyse information presented verbally and translate it into mathematical form</li>
+  <li id="geometry-and-trigonometry-common-outcome-7" tabindex="-1">devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</li>
 </ul></details>
         <p class="column-heading">Students working at OL should be able to</p>
-        <section class="topic" id="section-2-1" data-source-page="25">
+        <section class="topic" id="section-2-1" data-source-page="25" tabindex="-1">
           <h3 id="GT1"><span class="code">2.1</span> <span>Synthetic geometry</span></h3>
 <ul class="outcome-list">
-  <li>perform constructions <b>16-21</b> (see <i>Geometry for Post-primary School</i> <i>Mathematics</i>)
+  <li id="section-2-1-outcome-1" tabindex="-1">perform constructions <b>16-21</b> (see <i>Geometry for Post-primary School</i> <i>Mathematics</i>)
   </li>
-  <li>use the following terms related to logic and deductive reasoning: theorem, proof, axiom, corollary, converse, implies
+  <li id="section-2-1-outcome-2" tabindex="-1">use the following terms related to logic and deductive reasoning: theorem, proof, axiom, corollary, converse, implies
   </li>
-  <li>investigate theorems 7, 8, 11, 12, 13, 16, 17, 18, 20, 21 and corollary 6 (see Geometry for Post-primary School Mathematics) and use them to solve problems
+  <li id="section-2-1-outcome-3" tabindex="-1">investigate theorems 7, 8, 11, 12, 13, 16, 17, 18, 20, 21 and corollary 6 (see Geometry for Post-primary School Mathematics) and use them to solve problems
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-2-2" data-source-page="25">
+        <section class="topic" id="section-2-2" data-source-page="25" tabindex="-1">
           <h3 id="GT2"><span class="code">2.2</span> <span>Co-ordinate geometry</span></h3>
 <ul class="outcome-list">
-  <li>use slopes to show that two lines are
+  <li id="section-2-2-outcome-1" tabindex="-1">use slopes to show that two lines are
 <ul class="subitems">
-  <li>parallel
+  <li id="section-2-2-outcome-1-part-1" tabindex="-1">parallel
   </li>
-  <li>perpendicular
+  <li id="section-2-2-outcome-1-part-2" tabindex="-1">perpendicular
   </li>
 </ul>
   </li>
-  <li>recognise the fact that the relationship <i>ax</i> + <i>by</i> + <i>c</i> = 0 is linear
+  <li id="section-2-2-outcome-2" tabindex="-1">recognise the fact that the relationship <i>ax</i> + <i>by</i> + <i>c</i> = 0 is linear
   </li>
-  <li>solve problems involving slopes of lines
+  <li id="section-2-2-outcome-3" tabindex="-1">solve problems involving slopes of lines
   </li>
-  <li>calculate the area of a triangle
+  <li id="section-2-2-outcome-4" tabindex="-1">calculate the area of a triangle
   </li>
-  <li>recognise that (<i>x-h</i>)<sup>2</sup> + (<i>y-k</i>)<sup>2</sup> = <i>r</i><sup>2</sup> represents the relationship between the <i>x</i> and <i>y </i>co-ordinates of points on a circle with centre (<i>h, k</i>) and radius <i>r</i>
+  <li id="section-2-2-outcome-5" tabindex="-1">recognise that (<i>x-h</i>)<sup>2</sup> + (<i>y-k</i>)<sup>2</sup> = <i>r</i><sup>2</sup> represents the relationship between the <i>x</i> and <i>y </i>co-ordinates of points on a circle with centre (<i>h, k</i>) and radius <i>r</i>
   </li>
-  <li>solve problems involving a line and a circle with centre (0, 0)
+  <li id="section-2-2-outcome-6" tabindex="-1">solve problems involving a line and a circle with centre (0, 0)
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-2-3" data-source-page="25">
+        <section class="topic" id="section-2-3" data-source-page="25" tabindex="-1">
           <h3 id="GT3"><span class="code">2.3</span> <span>Trigonometry</span></h3>
 <ul class="outcome-list">
-  <li>use of the theorem of Pythagoras to solve problems (2D only)
+  <li id="section-2-3-outcome-1" tabindex="-1">use of the theorem of Pythagoras to solve problems (2D only)
   </li>
-  <li>use trigonometry to calculate the area of a triangle
+  <li id="section-2-3-outcome-2" tabindex="-1">use trigonometry to calculate the area of a triangle
   </li>
-  <li>solve problems using  the sine and cosine rules (2D)
+  <li id="section-2-3-outcome-3" tabindex="-1">solve problems using  the sine and cosine rules (2D)
   </li>
-  <li>define sin <i>θ</i> and cos <i>θ</i> for all values of <i>θ</i>
+  <li id="section-2-3-outcome-4" tabindex="-1">define sin <i>θ</i> and cos <i>θ</i> for all values of <i>θ</i>
   </li>
-  <li>define tan <i>θ</i>
+  <li id="section-2-3-outcome-5" tabindex="-1">define tan <i>θ</i>
   </li>
-  <li>solve problems involving the area of a sector of a circle and the length of an arc
+  <li id="section-2-3-outcome-6" tabindex="-1">solve problems involving the area of a sector of a circle and the length of an arc
   </li>
-  <li>work with trigonometric ratios in surd form
+  <li id="section-2-3-outcome-7" tabindex="-1">work with trigonometric ratios in surd form
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-2-4" data-source-page="25">
+        <section class="topic" id="section-2-4" data-source-page="25" tabindex="-1">
           <h3 id="GT4"><span class="code">2.4</span> <span>Transformation geometry, enlargements</span></h3>
 <ul class="outcome-list">
-  <li>investigate enlargements and their effect on area, paying attention to
+  <li id="section-2-4-outcome-1" tabindex="-1">investigate enlargements and their effect on area, paying attention to
 <ul class="subitems">
-  <li>centre of enlargement
+  <li id="section-2-4-outcome-1-part-1" tabindex="-1">centre of enlargement
   </li>
-  <li>scale factor <i>k</i> where 0&lt;<i>k</i>&lt;1, <i>k</i>&gt;1 <i>k</i> ∈ <b>Q</b>
+  <li id="section-2-4-outcome-1-part-2" tabindex="-1">scale factor <i>k</i> where 0&lt;<i>k</i>&lt;1, <i>k</i>&gt;1 <i>k</i> ∈ <b>Q</b>
   </li>
 </ul>
   </li>
-  <li>solve problems involving enlargements
+  <li id="section-2-4-outcome-2" tabindex="-1">solve problems involving enlargements
   </li>
 </ul>
         </section>
@@ -362,136 +829,136 @@
       </section>
       <section class="strand" id="number" aria-labelledby="strand-3-title" tabindex="-1">
         <h2 id="strand-3-title"><span class="strand-label">Strand 3:</span> Number</h2>
-<details class="common"><summary>At each syllabus level students should be able to</summary>
+<details class="common" id="number-common" tabindex="-1"><summary>At each syllabus level students should be able to</summary>
 <ul class="subitems">
-  <li>explore patterns and formulate conjectures</li>
-  <li>explain findings</li>
-  <li>justify conclusions</li>
-  <li>communicate mathematics verbally and in written form</li>
-  <li>apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</li>
-  <li>analyse information presented verbally and translate it into mathematical form</li>
-  <li>devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</li>
+  <li id="number-common-outcome-1" tabindex="-1">explore patterns and formulate conjectures</li>
+  <li id="number-common-outcome-2" tabindex="-1">explain findings</li>
+  <li id="number-common-outcome-3" tabindex="-1">justify conclusions</li>
+  <li id="number-common-outcome-4" tabindex="-1">communicate mathematics verbally and in written form</li>
+  <li id="number-common-outcome-5" tabindex="-1">apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</li>
+  <li id="number-common-outcome-6" tabindex="-1">analyse information presented verbally and translate it into mathematical form</li>
+  <li id="number-common-outcome-7" tabindex="-1">devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</li>
 </ul></details>
         <p class="column-heading">Students working at OL should be able to</p>
-        <section class="topic" id="section-3-1" data-source-page="29">
+        <section class="topic" id="section-3-1" data-source-page="29" tabindex="-1">
           <h3 id="N1"><span class="code">3.1</span> <span>Number systems</span></h3>
 <ul class="outcome-list">
-  <li>recognise irrational numbers and appreciate that <b>R </b>≠<b> Q</b>
+  <li id="section-3-1-outcome-1" tabindex="-1">recognise irrational numbers and appreciate that <b>R </b>≠<b> Q</b>
   </li>
-  <li>work with irrational numbers
+  <li id="section-3-1-outcome-2" tabindex="-1">work with irrational numbers
   </li>
-  <li>revisit the operations of addition, multiplication, subtraction and division in the following domains:
+  <li id="section-3-1-outcome-3" tabindex="-1">revisit the operations of addition, multiplication, subtraction and division in the following domains:
 <ul class="subitems">
-  <li><b>N</b> of natural numbers
+  <li id="section-3-1-outcome-3-part-1" tabindex="-1"><b>N</b> of natural numbers
   </li>
-  <li><b>Z</b> of integers
+  <li id="section-3-1-outcome-3-part-2" tabindex="-1"><b>Z</b> of integers
   </li>
-  <li><b>Q</b> of rational numbers
+  <li id="section-3-1-outcome-3-part-3" tabindex="-1"><b>Q</b> of rational numbers
   </li>
-  <li><b>R</b> of real numbers
+  <li id="section-3-1-outcome-3-part-4" tabindex="-1"><b>R</b> of real numbers
   </li>
 </ul>
-    <span class="item-tail">and represent these numbers on a number line</span>
+    <span class="item-tail" id="section-3-1-outcome-3-qualifier-1" tabindex="-1">and represent these numbers on a number line</span>
   </li>
-  <li>investigate the operations of addition, multiplication, subtraction and division with complex numbers <b>C</b> in rectangular form a+ib
+  <li id="section-3-1-outcome-4" tabindex="-1">investigate the operations of addition, multiplication, subtraction and division with complex numbers <b>C</b> in rectangular form a+ib
   </li>
-  <li>illustrate complex numbers on an Argand diagram
+  <li id="section-3-1-outcome-5" tabindex="-1">illustrate complex numbers on an Argand diagram
   </li>
-  <li>interpret the modulus as distance from the origin on an Argand diagram and calculate the complex conjugate
+  <li id="section-3-1-outcome-6" tabindex="-1">interpret the modulus as distance from the origin on an Argand diagram and calculate the complex conjugate
   </li>
-  <li>develop decimals as special equivalent fractions strengthening the connection between these numbers and fraction and place-value understanding
+  <li id="section-3-1-outcome-7" tabindex="-1">develop decimals as special equivalent fractions strengthening the connection between these numbers and fraction and place-value understanding
   </li>
-  <li>consolidate their understanding of factors, multiples, prime numbers in <b>N</b>
+  <li id="section-3-1-outcome-8" tabindex="-1">consolidate their understanding of factors, multiples, prime numbers in <b>N</b>
   </li>
-  <li>express numbers in terms of their prime factors
+  <li id="section-3-1-outcome-9" tabindex="-1">express numbers in terms of their prime factors
   </li>
-  <li>appreciate  the order of operations, including brackets
+  <li id="section-3-1-outcome-10" tabindex="-1">appreciate  the order of operations, including brackets
   </li>
-  <li>express non-zero positive rational numbers in the form <i>a</i> x10<sup><i>n</i></sup>, where <i>n</i> ∈ <b>Z</b> and 1 ≤ <i>a</i> &lt; 10 and perform arithmetic operations on numbers in this form
+  <li id="section-3-1-outcome-11" tabindex="-1">express non-zero positive rational numbers in the form <i>a</i> x10<sup><i>n</i></sup>, where <i>n</i> ∈ <b>Z</b> and 1 ≤ <i>a</i> &lt; 10 and perform arithmetic operations on numbers in this form
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-3-1-continued" data-source-page="31">
+        <section class="topic" id="section-3-1-continued" data-source-page="31" tabindex="-1">
           <h3><span class="code">3.1</span> <span>Number systems (continued)</span></h3>
 <ul class="outcome-list">
-  <li>appreciate that processes can generate sequences of numbers or objects
+  <li id="section-3-1-continued-outcome-1" tabindex="-1">appreciate that processes can generate sequences of numbers or objects
   </li>
-  <li>investigate patterns among these sequences
+  <li id="section-3-1-continued-outcome-2" tabindex="-1">investigate patterns among these sequences
   </li>
-  <li>use patterns to continue the sequence
+  <li id="section-3-1-continued-outcome-3" tabindex="-1">use patterns to continue the sequence
   </li>
-  <li>generalise and explain patterns and relationships in algebraic form
+  <li id="section-3-1-continued-outcome-4" tabindex="-1">generalise and explain patterns and relationships in algebraic form
   </li>
-  <li>recognise whether a sequence is arithmetic, geometric or neither
+  <li id="section-3-1-continued-outcome-5" tabindex="-1">recognise whether a sequence is arithmetic, geometric or neither
   </li>
-  <li>find the sum to <i>n</i> terms of an arithmetic series
+  <li id="section-3-1-continued-outcome-6" tabindex="-1">find the sum to <i>n</i> terms of an arithmetic series
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-3-2" data-source-page="31">
+        <section class="topic" id="section-3-2" data-source-page="31" tabindex="-1">
           <h3 id="N2"><span class="code">3.2</span> <span>Indices</span></h3>
 <ul class="outcome-list">
-  <li>solve problems using the rules for indices (where <i>a, b</i> ∈ <b>R</b>; <i>p, q</i> ∈ <b>Q</b>; <i>a</i><sup><i>p</i></sup><i>, a</i><sup><i>q</i></sup> ∈ <b>Q</b>;<i> a, b </i>≠ <b>0</b>):
+  <li id="section-3-2-outcome-1" tabindex="-1">solve problems using the rules for indices (where <i>a, b</i> ∈ <b>R</b>; <i>p, q</i> ∈ <b>Q</b>; <i>a</i><sup><i>p</i></sup><i>, a</i><sup><i>q</i></sup> ∈ <b>Q</b>;<i> a, b </i>≠ <b>0</b>):
 <ul class="subitems">
-  <li><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 49 11" style="width:5.4444em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-1" width="49" height="11"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>a</mi><mi>p</mi></msup><msup><mi>a</mi><mi>q</mi></msup><mo>=</mo><msup><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mi>q</mi></mrow></msup></mrow></math></span>
+  <li id="section-3-2-outcome-1-part-1" tabindex="-1"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 49 11" style="width:5.4444em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-1" width="49" height="11"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>a</mi><mi>p</mi></msup><msup><mi>a</mi><mi>q</mi></msup><mo>=</mo><msup><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mi>q</mi></mrow></msup></mrow></math></span>
   </li>
-  <li><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 39 24" style="width:4.3333em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-2" width="39" height="24"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><msup><mi>a</mi><mi>p</mi></msup><msup><mi>a</mi><mi>q</mi></msup></mfrac><mo>=</mo><msup><mi>a</mi><mrow><mi>p</mi><mo>-</mo><mi>q</mi></mrow></msup></mrow></math></span>
+  <li id="section-3-2-outcome-1-part-2" tabindex="-1"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 39 24" style="width:4.3333em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-2" width="39" height="24"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><msup><mi>a</mi><mi>p</mi></msup><msup><mi>a</mi><mi>q</mi></msup></mfrac><mo>=</mo><msup><mi>a</mi><mrow><mi>p</mi><mo>-</mo><mi>q</mi></mrow></msup></mrow></math></span>
   </li>
-  <li><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 12" style="width:2.6667em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-3" width="24" height="12"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>a</mi><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math></span>
+  <li id="section-3-2-outcome-1-part-3" tabindex="-1"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 12" style="width:2.6667em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-3" width="24" height="12"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>a</mi><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math></span>
   </li>
-  <li><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 45 11" style="width:5.0000em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-4" width="45" height="11"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo>(</mo><msup><mi>a</mi><mi>p</mi></msup><mo>)</mo></mrow><mi>q</mi></msup><mo>=</mo><msup><mi>a</mi><mrow><mi>p</mi><mi>q</mi></mrow></msup></mrow></math></span>
+  <li id="section-3-2-outcome-1-part-4" tabindex="-1"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 45 11" style="width:5.0000em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-4" width="45" height="11"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo>(</mo><msup><mi>a</mi><mi>p</mi></msup><mo>)</mo></mrow><mi>q</mi></msup><mo>=</mo><msup><mi>a</mi><mrow><mi>p</mi><mi>q</mi></mrow></msup></mrow></math></span>
   </li>
-  <li><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 114 22" style="width:12.6667em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-5" width="114" height="22"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>a</mi><mfrac><mn>1</mn><mi>q</mi></mfrac></msup><mo>=</mo><mroot><mi>a</mi><mi>q</mi></mroot><mi>q</mi><mo>∈</mo><mi mathvariant="bold">Z</mi><mo>,</mo><mrow><mi>q</mi><mo>≠</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></mrow></math></span>
+  <li id="section-3-2-outcome-1-part-5" tabindex="-1"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 114 22" style="width:12.6667em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-5" width="114" height="22"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>a</mi><mfrac><mn>1</mn><mi>q</mi></mfrac></msup><mo>=</mo><mroot><mi>a</mi><mi>q</mi></mroot><mi>q</mi><mo>∈</mo><mi mathvariant="bold">Z</mi><mo>,</mo><mrow><mi>q</mi><mo>≠</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></mrow></math></span>
   </li>
-  <li><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 141 19" style="width:15.6667em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-6" width="141" height="19"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>a</mi><mfrac><mi>p</mi><mi>q</mi></mfrac></msup><mo>=</mo><mroot><msup><mi>a</mi><mi>p</mi></msup><mi>q</mi></mroot><mo>=</mo><msup><mrow><mo>(</mo><mroot><mi>a</mi><mi>q</mi></mroot><mo>)</mo></mrow><mi>p</mi></msup><mi>p</mi><mo>,</mo><mi>q</mi><mo>∈</mo><mi mathvariant="bold">Z</mi><mo>,</mo><mrow><mi>q</mi><mo>≠</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></mrow></math></span>
+  <li id="section-3-2-outcome-1-part-6" tabindex="-1"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 141 19" style="width:15.6667em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-6" width="141" height="19"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>a</mi><mfrac><mi>p</mi><mi>q</mi></mfrac></msup><mo>=</mo><mroot><msup><mi>a</mi><mi>p</mi></msup><mi>q</mi></mroot><mo>=</mo><msup><mrow><mo>(</mo><mroot><mi>a</mi><mi>q</mi></mroot><mo>)</mo></mrow><mi>p</mi></msup><mi>p</mi><mo>,</mo><mi>q</mi><mo>∈</mo><mi mathvariant="bold">Z</mi><mo>,</mo><mrow><mi>q</mi><mo>≠</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></mrow></math></span>
   </li>
-  <li><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 36 23" style="width:4.0000em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-7" width="36" height="23"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>a</mi><mrow><mo>-</mo><mi>p</mi></mrow></msup><mo>=</mo><mfrac><mn>1</mn><msup><mi>a</mi><mi>p</mi></msup></mfrac></mrow></math></span>
+  <li id="section-3-2-outcome-1-part-7" tabindex="-1"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 36 23" style="width:4.0000em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-7" width="36" height="23"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>a</mi><mrow><mo>-</mo><mi>p</mi></mrow></msup><mo>=</mo><mfrac><mn>1</mn><msup><mi>a</mi><mi>p</mi></msup></mfrac></mrow></math></span>
   </li>
-  <li><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 52 12" style="width:5.7778em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-8" width="52" height="12"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo>(</mo><mrow><mi>a</mi><mi>b</mi></mrow><mo>)</mo></mrow><mi>p</mi></msup><mo>=</mo><msup><mi>a</mi><mi>p</mi></msup><msup><mi>b</mi><mi>p</mi></msup></mrow></math></span>
+  <li id="section-3-2-outcome-1-part-8" tabindex="-1"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 52 12" style="width:5.7778em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-8" width="52" height="12"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo>(</mo><mrow><mi>a</mi><mi>b</mi></mrow><mo>)</mo></mrow><mi>p</mi></msup><mo>=</mo><msup><mi>a</mi><mi>p</mi></msup><msup><mi>b</mi><mi>p</mi></msup></mrow></math></span>
   </li>
-  <li><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 41 24" style="width:4.5556em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-9" width="41" height="24"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo>(</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>)</mo></mrow><mi>p</mi></msup><mo>=</mo><mfrac><msup><mi>a</mi><mi>p</mi></msup><msup><mi>b</mi><mi>p</mi></msup></mfrac></mrow></math></span>
+  <li id="section-3-2-outcome-1-part-9" tabindex="-1"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 41 24" style="width:4.5556em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#index-law-9" width="41" height="24"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo>(</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>)</mo></mrow><mi>p</mi></msup><mo>=</mo><mfrac><msup><mi>a</mi><mi>p</mi></msup><msup><mi>b</mi><mi>p</mi></msup></mfrac></mrow></math></span>
   </li>
 </ul>
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-3-3" data-source-page="33">
+        <section class="topic" id="section-3-3" data-source-page="33" tabindex="-1">
           <h3 id="N3"><span class="code">3.3</span> <span>Arithmetic</span></h3>
 <ul class="outcome-list">
-  <li>check a result by considering whether it is of the right order of magnitude and by working the problem backwards; round off a result
+  <li id="section-3-3-outcome-1" tabindex="-1">check a result by considering whether it is of the right order of magnitude and by working the problem backwards; round off a result
   </li>
-  <li>accumulate error (by addition or subtraction only)
+  <li id="section-3-3-outcome-2" tabindex="-1">accumulate error (by addition or subtraction only)
   </li>
-  <li>make and justify estimates and approximations of calculations; calculate percentage error and tolerance
+  <li id="section-3-3-outcome-3" tabindex="-1">make and justify estimates and approximations of calculations; calculate percentage error and tolerance
   </li>
-  <li>calculate average rates of change (with respect to time)
+  <li id="section-3-3-outcome-4" tabindex="-1">calculate average rates of change (with respect to time)
   </li>
-  <li>solve problems that involve
+  <li id="section-3-3-outcome-5" tabindex="-1">solve problems that involve
 <ul class="subitems">
-  <li>calculating cost price, selling price, loss, discount, mark up (profit as a % of cost price), margin (profit as a % of selling price)
+  <li id="section-3-3-outcome-5-part-1" tabindex="-1">calculating cost price, selling price, loss, discount, mark up (profit as a % of cost price), margin (profit as a % of selling price)
   </li>
-  <li>compound interest, depreciation (reducing balance method), income tax and net pay (including other deductions)
+  <li id="section-3-3-outcome-5-part-2" tabindex="-1">compound interest, depreciation (reducing balance method), income tax and net pay (including other deductions)
   </li>
-  <li>costing: materials, labour and wastage
+  <li id="section-3-3-outcome-5-part-3" tabindex="-1">costing: materials, labour and wastage
   </li>
-  <li>metric system; change of units; everyday imperial units (conversion factors provided for imperial units)
+  <li id="section-3-3-outcome-5-part-4" tabindex="-1">metric system; change of units; everyday imperial units (conversion factors provided for imperial units)
   </li>
 </ul>
   </li>
-  <li>make estimates of measures in the physical world around them
+  <li id="section-3-3-outcome-6" tabindex="-1">make estimates of measures in the physical world around them
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-3-4" data-source-page="33">
+        <section class="topic" id="section-3-4" data-source-page="33" tabindex="-1">
           <h3 id="N4"><span class="code">3.4</span> <span>Length, area and volume</span></h3>
 <ul class="outcome-list">
-  <li>investigate the nets of prisms, cylinders and cones
+  <li id="section-3-4-outcome-1" tabindex="-1">investigate the nets of prisms, cylinders and cones
   </li>
-  <li>solve problems involving the length of the perimeter and the area of plane figures: disc, triangle, rectangle, square, parallelogram, trapezium, sectors of discs, and figures made from combinations of these
+  <li id="section-3-4-outcome-2" tabindex="-1">solve problems involving the length of the perimeter and the area of plane figures: disc, triangle, rectangle, square, parallelogram, trapezium, sectors of discs, and figures made from combinations of these
   </li>
-  <li>solve problems involving surface area and volume of the following solid figures: rectangular block, cylinder, right cone, triangular-based prism (right angle, isosceles and equilateral), sphere, hemisphere, and solids made from combinations of these
+  <li id="section-3-4-outcome-3" tabindex="-1">solve problems involving surface area and volume of the following solid figures: rectangular block, cylinder, right cone, triangular-based prism (right angle, isosceles and equilateral), sphere, hemisphere, and solids made from combinations of these
   </li>
-  <li>use the trapezoidal rule to approximate area
+  <li id="section-3-4-outcome-4" tabindex="-1">use the trapezoidal rule to approximate area
   </li>
 </ul>
         </section>
@@ -499,92 +966,92 @@
       </section>
       <section class="strand" id="algebra" aria-labelledby="strand-4-title" tabindex="-1">
         <h2 id="strand-4-title"><span class="strand-label">Strand 4:</span> Algebra</h2>
-<details class="common"><summary>At each syllabus level students should be able to</summary>
+<details class="common" id="algebra-common" tabindex="-1"><summary>At each syllabus level students should be able to</summary>
 <ul class="subitems">
-  <li>explore patterns and formulate conjectures</li>
-  <li>explain findings</li>
-  <li>justify conclusions</li>
-  <li>communicate mathematics verbally and in written form</li>
-  <li>apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</li>
-  <li>analyse information presented verbally and translate it into mathematical form</li>
-  <li>devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</li>
+  <li id="algebra-common-outcome-1" tabindex="-1">explore patterns and formulate conjectures</li>
+  <li id="algebra-common-outcome-2" tabindex="-1">explain findings</li>
+  <li id="algebra-common-outcome-3" tabindex="-1">justify conclusions</li>
+  <li id="algebra-common-outcome-4" tabindex="-1">communicate mathematics verbally and in written form</li>
+  <li id="algebra-common-outcome-5" tabindex="-1">apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</li>
+  <li id="algebra-common-outcome-6" tabindex="-1">analyse information presented verbally and translate it into mathematical form</li>
+  <li id="algebra-common-outcome-7" tabindex="-1">devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</li>
 </ul></details>
         <p class="column-heading">Students working at OL should be able to</p>
-        <section class="topic" id="section-4-1" data-source-page="37">
+        <section class="topic" id="section-4-1" data-source-page="37" tabindex="-1">
           <h3 id="AF1"><span class="code">4.1</span> <span>Expressions</span></h3>
 <ul class="outcome-list">
-  <li>evaluate expressions given the value of the variables
+  <li id="section-4-1-outcome-1" tabindex="-1">evaluate expressions given the value of the variables
   </li>
-  <li>expand and re-group expressions
+  <li id="section-4-1-outcome-2" tabindex="-1">expand and re-group expressions
   </li>
-  <li>factorise expressions of order 2
+  <li id="section-4-1-outcome-3" tabindex="-1">factorise expressions of order 2
   </li>
-  <li>add and subtract expressions of the form
+  <li id="section-4-1-outcome-4" tabindex="-1">add and subtract expressions of the form
 <ul class="subitems">
-  <li>(<i>ax</i>+<i>by</i>+<i>c</i>) ±…± (<i>dx</i>+<i>ey</i>+<i>f</i>)
+  <li id="section-4-1-outcome-4-part-1" tabindex="-1">(<i>ax</i>+<i>by</i>+<i>c</i>) ±…± (<i>dx</i>+<i>ey</i>+<i>f</i>)
   </li>
-  <li>(<i>ax</i><sup><i>2</i></sup>+<i>bx</i>+<i>c</i>) ±…± (<i>dx</i><sup><i>2</i></sup>+<i>ex</i>+<i>f</i>) where <i>a,b,c,d,e,f </i>∈ <b>Z</b>
+  <li id="section-4-1-outcome-4-part-2" tabindex="-1">(<i>ax</i><sup><i>2</i></sup>+<i>bx</i>+<i>c</i>) ±…± (<i>dx</i><sup><i>2</i></sup>+<i>ex</i>+<i>f</i>) where <i>a,b,c,d,e,f </i>∈ <b>Z</b>
   </li>
-  <li><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 77 22" style="width:8.5556em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#expression-fractions" width="77" height="22"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mi>a</mi><mrow><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow></mfrac><mo>±</mo><mfrac><mi>p</mi><mrow><mi>q</mi><mi>x</mi><mo>+</mo><mi>r</mi></mrow></mfrac></mrow></math></span>
+  <li id="section-4-1-outcome-4-part-3" tabindex="-1"><span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 77 22" style="width:8.5556em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#expression-fractions" width="77" height="22"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mi>a</mi><mrow><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow></mfrac><mo>±</mo><mfrac><mi>p</mi><mrow><mi>q</mi><mi>x</mi><mo>+</mo><mi>r</mi></mrow></mfrac></mrow></math></span>
   </li>
 </ul>
-    <span class="item-tail">where <i>a,b,c,p,q,r</i> ∈ <b>Z</b></span>
+    <span class="item-tail" id="section-4-1-outcome-4-qualifier-1" tabindex="-1">where <i>a,b,c,p,q,r</i> ∈ <b>Z</b></span>
   </li>
-  <li>use the associative and distributive properties to simplify expressions of the form
+  <li id="section-4-1-outcome-5" tabindex="-1">use the associative and distributive properties to simplify expressions of the form
 <ul class="subitems">
-  <li><i>a</i>(<i>bx</i>±<i>cy</i>±<i>d</i>) ±…± <i>e</i>(<i>fx</i>±<i>gy</i>±<i>h</i>)
+  <li id="section-4-1-outcome-5-part-1" tabindex="-1"><i>a</i>(<i>bx</i>±<i>cy</i>±<i>d</i>) ±…± <i>e</i>(<i>fx</i>±<i>gy</i>±<i>h</i>)
   </li>
 </ul>
-<span class="item-tail">where <i>a, b, c, d, e, f, g, h</i> ∈ <b>Z</b></span>
+<span class="item-tail" id="section-4-1-outcome-5-qualifier-1" tabindex="-1">where <i>a, b, c, d, e, f, g, h</i> ∈ <b>Z</b></span>
 <ul class="subitems">
-  <li>(<i>x</i>±<i>y</i>)(<i>w</i>±<i>z</i>)
+  <li id="section-4-1-outcome-5-part-2" tabindex="-1">(<i>x</i>±<i>y</i>)(<i>w</i>±<i>z</i>)
   </li>
 </ul>
   </li>
-  <li>rearrange formulae
+  <li id="section-4-1-outcome-6" tabindex="-1">rearrange formulae
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-4-2" data-source-page="39">
+        <section class="topic" id="section-4-2" data-source-page="39" tabindex="-1">
           <h3 id="AF2"><span class="code">4.2</span> <span>Solving equations</span></h3>
 <ul class="outcome-list">
-  <li>select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to equations of the form:
+  <li id="section-4-2-outcome-1" tabindex="-1">select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to equations of the form:
 <ul class="subitems">
-  <li><i>f(x) = g(x), </i>with <i>f(x) = ax+b,</i> <i>g(x) = cx+d</i> where <i>a, b, c, d</i> ∈ <b>Q</b>
+  <li id="section-4-2-outcome-1-part-1" tabindex="-1"><i>f(x) = g(x), </i>with <i>f(x) = ax+b,</i> <i>g(x) = cx+d</i> where <i>a, b, c, d</i> ∈ <b>Q</b>
   </li>
-  <li><i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>) with <i>f</i>(<i>x</i>) = <span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 21" style="width:8.8889em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#equation-fractions" width="80" height="21"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mfrac><mi>a</mi><mrow><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow></mfrac><mo>±</mo><mfrac><mi>p</mi><mrow><mi>q</mi><mi>x</mi><mo>+</mo><mi>r</mi></mrow></mfrac></mrow><mo>;</mo></mrow></math></span> <i>g</i>(<i>x</i>) = <span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 19 19" style="width:2.1111em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#equation-constant" width="19" height="19"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>e</mi><mi>f</mi></mfrac></math></span> where <i>a, b, c, e, f, p, q, r</i> ∈ <b>Z</b>
+  <li id="section-4-2-outcome-1-part-2" tabindex="-1"><i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>) with <i>f</i>(<i>x</i>) = <span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 21" style="width:8.8889em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#equation-fractions" width="80" height="21"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mfrac><mi>a</mi><mrow><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow></mfrac><mo>±</mo><mfrac><mi>p</mi><mrow><mi>q</mi><mi>x</mi><mo>+</mo><mi>r</mi></mrow></mfrac></mrow><mo>;</mo></mrow></math></span> <i>g</i>(<i>x</i>) = <span class="source-equation"><svg aria-hidden="true" focusable="false" viewBox="0 0 19 19" style="width:2.1111em" preserveAspectRatio="xMinYMid meet"><use href="assets/syllabus-formulae.svg#equation-constant" width="19" height="19"></use></svg><math class="math-text" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>e</mi><mi>f</mi></mfrac></math></span> where <i>a, b, c, e, f, p, q, r</i> ∈ <b>Z</b>
   </li>
-  <li><i>f</i>(<i>x</i>) =<i> k</i>   with <i>f</i>(<i>x</i>) = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i> (and not necessarily factorisable) where <i>a, b, c </i>∈ <b>Q</b>
+  <li id="section-4-2-outcome-1-part-3" tabindex="-1"><i>f</i>(<i>x</i>) =<i> k</i>   with <i>f</i>(<i>x</i>) = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i> (and not necessarily factorisable) where <i>a, b, c </i>∈ <b>Q</b>
   </li>
 </ul>
-    <span class="item-tail">and interpret the results</span>
+    <span class="item-tail" id="section-4-2-outcome-1-qualifier-1" tabindex="-1">and interpret the results</span>
   </li>
-  <li>select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to
+  <li id="section-4-2-outcome-2" tabindex="-1">select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to
 <ul class="subitems">
-  <li>simultaneous linear equations with two unknowns and interpret the results
+  <li id="section-4-2-outcome-2-part-1" tabindex="-1">simultaneous linear equations with two unknowns and interpret the results
   </li>
-  <li>one linear equation and one equation of order 2 with two unknowns (restricted to the case where either the coefficient of <i>x</i> or the coefficient of <i>y</i> is ± 1 in the linear equation) and interpret the results
+  <li id="section-4-2-outcome-2-part-2" tabindex="-1">one linear equation and one equation of order 2 with two unknowns (restricted to the case where either the coefficient of <i>x</i> or the coefficient of <i>y</i> is ± 1 in the linear equation) and interpret the results
   </li>
 </ul>
   </li>
-  <li>form quadratic equations given whole number roots
+  <li id="section-4-2-outcome-3" tabindex="-1">form quadratic equations given whole number roots
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-4-3" data-source-page="39">
+        <section class="topic" id="section-4-3" data-source-page="39" tabindex="-1">
           <h3 id="AF3"><span class="code">4.3</span> <span>Inequalities</span></h3>
 <ul class="outcome-list">
-  <li>select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to inequalities of the form:
+  <li id="section-4-3-outcome-1" tabindex="-1">select and use suitable strategies (graphic, numeric, algebraic, mental) for finding solutions to inequalities of the form:
 <ul class="subitems">
-  <li><i>g</i>(<i>x</i>) ≤ <i>k</i>,  <i>g</i>(<i>x</i>) ≥ <i>k</i>,
+  <li id="section-4-3-outcome-1-part-1" tabindex="-1"><i>g</i>(<i>x</i>) ≤ <i>k</i>,  <i>g</i>(<i>x</i>) ≥ <i>k</i>,
   </li>
-  <li><i>g</i>(<i>x</i>) &lt;<i> k</i>,  <i>g</i>(<i>x</i>) &gt; <i>k</i>, where <i>g</i>(<i>x</i>) = <i>ax</i> + <i>b</i> and <i>a</i>, <i>b</i>, <i>k</i> ∈ <b>Q</b>
+  <li id="section-4-3-outcome-1-part-2" tabindex="-1"><i>g</i>(<i>x</i>) &lt;<i> k</i>,  <i>g</i>(<i>x</i>) &gt; <i>k</i>, where <i>g</i>(<i>x</i>) = <i>ax</i> + <i>b</i> and <i>a</i>, <i>b</i>, <i>k</i> ∈ <b>Q</b>
   </li>
 </ul>
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-4-4" data-source-page="39">
+        <section class="topic" id="section-4-4" data-source-page="39" tabindex="-1">
           <h3 id="AF4"><span class="code">4.4</span> <span>Complex Numbers</span></h3>
 <p>See strand 3, section 3.1</p>
         </section>
@@ -592,67 +1059,67 @@
       </section>
       <section class="strand" id="functions" aria-labelledby="strand-5-title" tabindex="-1">
         <h2 id="strand-5-title"><span class="strand-label">Strand 5:</span> Functions</h2>
-<details class="common"><summary>At each syllabus level students should be able to</summary>
+<details class="common" id="functions-common" tabindex="-1"><summary>At each syllabus level students should be able to</summary>
 <ul class="subitems">
-  <li>explore patterns and formulate conjectures</li>
-  <li>explain findings</li>
-  <li>justify conclusions</li>
-  <li>communicate mathematics verbally and in written form</li>
-  <li>apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</li>
-  <li>analyse information presented verbally and translate it into mathematical form</li>
-  <li>devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</li>
+  <li id="functions-common-outcome-1" tabindex="-1">explore patterns and formulate conjectures</li>
+  <li id="functions-common-outcome-2" tabindex="-1">explain findings</li>
+  <li id="functions-common-outcome-3" tabindex="-1">justify conclusions</li>
+  <li id="functions-common-outcome-4" tabindex="-1">communicate mathematics verbally and in written form</li>
+  <li id="functions-common-outcome-5" tabindex="-1">apply their knowledge and skills to solve problems in familiar and unfamiliar contexts</li>
+  <li id="functions-common-outcome-6" tabindex="-1">analyse information presented verbally and translate it into mathematical form</li>
+  <li id="functions-common-outcome-7" tabindex="-1">devise, select and use appropriate mathematical models, formulae or techniques to process information and to draw relevant conclusions.</li>
 </ul></details>
         <p class="column-heading">Students working at OL should be able to</p>
-        <section class="topic" id="section-5-1" data-source-page="43">
+        <section class="topic" id="section-5-1" data-source-page="43" tabindex="-1">
           <h3 id="AF5"><span class="code">5.1</span> <span>Functions</span></h3>
 <ul class="outcome-list">
-  <li>recognise that a function assigns a unique output to a given input
+  <li id="section-5-1-outcome-1" tabindex="-1">recognise that a function assigns a unique output to a given input
   </li>
-  <li>form composite functions
+  <li id="section-5-1-outcome-2" tabindex="-1">form composite functions
   </li>
-  <li>graph functions of the form
+  <li id="section-5-1-outcome-3" tabindex="-1">graph functions of the form
 <ul class="subitems">
-  <li><i>ax</i>+<i>b</i>  where <i>a,b</i> ∈ <b>Q</b>, <i>x</i> ∈ <b>R</b>
+  <li id="section-5-1-outcome-3-part-1" tabindex="-1"><i>ax</i>+<i>b</i>  where <i>a,b</i> ∈ <b>Q</b>, <i>x</i> ∈ <b>R</b>
   </li>
-  <li><i>ax</i><sup><i>2</i></sup>+<i>bx </i>+<i> c</i> where <i>a, b, c</i> ∈ <b>Z</b> , <i>x</i> ∈ <b>R</b>
+  <li id="section-5-1-outcome-3-part-2" tabindex="-1"><i>ax</i><sup><i>2</i></sup>+<i>bx </i>+<i> c</i> where <i>a, b, c</i> ∈ <b>Z</b> , <i>x</i> ∈ <b>R</b>
   </li>
-  <li><i>ax</i><sup>3</sup>+<i>bx</i><sup>2</sup> + <i>cx</i>+<i>d</i> where <i>a,b,c,d</i> ∈ <b>Z</b>, <i>x</i> ∈ <b>R</b>
+  <li id="section-5-1-outcome-3-part-3" tabindex="-1"><i>ax</i><sup>3</sup>+<i>bx</i><sup>2</sup> + <i>cx</i>+<i>d</i> where <i>a,b,c,d</i> ∈ <b>Z</b>, <i>x</i> ∈ <b>R</b>
   </li>
-  <li><i>ab</i><sup><i>x</i></sup> where <i>a</i> ∈ <b>N</b>, <i> b, x</i> ∈ <b>R</b>
+  <li id="section-5-1-outcome-3-part-4" tabindex="-1"><i>ab</i><sup><i>x</i></sup> where <i>a</i> ∈ <b>N</b>, <i> b, x</i> ∈ <b>R</b>
   </li>
 </ul>
   </li>
-  <li>interpret equations of the form <i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>) as a comparison of the above functions
+  <li id="section-5-1-outcome-4" tabindex="-1">interpret equations of the form <i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>) as a comparison of the above functions
   </li>
-  <li>use graphical methods to find approximate solutions to
+  <li id="section-5-1-outcome-5" tabindex="-1">use graphical methods to find approximate solutions to
 <ul class="subitems">
-  <li><i>f</i>(<i>x</i>) = 0
+  <li id="section-5-1-outcome-5-part-1" tabindex="-1"><i>f</i>(<i>x</i>) = 0
   </li>
-  <li>f(<i>x</i>) = <i>k</i>
+  <li id="section-5-1-outcome-5-part-2" tabindex="-1">f(<i>x</i>) = <i>k</i>
   </li>
-  <li><i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>)
+  <li id="section-5-1-outcome-5-part-3" tabindex="-1"><i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>)
   </li>
 </ul>
-    <span class="item-tail">where <i>f</i>(<i>x</i>) and <i>g</i>(<i>x</i>) are of the above form, or where graphs of <i>f</i>(<i>x</i>) and<i> g</i>(<i>x</i>) are provided</span>
+    <span class="item-tail" id="section-5-1-outcome-5-qualifier-1" tabindex="-1">where <i>f</i>(<i>x</i>) and <i>g</i>(<i>x</i>) are of the above form, or where graphs of <i>f</i>(<i>x</i>) and<i> g</i>(<i>x</i>) are provided</span>
   </li>
-  <li>investigate the concept of the limit of a function
+  <li id="section-5-1-outcome-6" tabindex="-1">investigate the concept of the limit of a function
   </li>
 </ul>
         </section>
-        <section class="topic" id="section-5-2" data-source-page="43">
+        <section class="topic" id="section-5-2" data-source-page="43" tabindex="-1">
           <h3 id="AF6"><span class="code">5.2</span> <span>Calculus</span></h3>
 <ul class="outcome-list">
-  <li>find first and second derivatives of linear, quadratic and cubic functions by rule
+  <li id="section-5-2-outcome-1" tabindex="-1">find first and second derivatives of linear, quadratic and cubic functions by rule
   </li>
-  <li>associate derivatives with slopes and tangent lines
+  <li id="section-5-2-outcome-2" tabindex="-1">associate derivatives with slopes and tangent lines
   </li>
-  <li>apply differentiation to
+  <li id="section-5-2-outcome-3" tabindex="-1">apply differentiation to
 <ul class="subitems">
-  <li>rates of change
+  <li id="section-5-2-outcome-3-part-1" tabindex="-1">rates of change
   </li>
-  <li>maxima and minima
+  <li id="section-5-2-outcome-3-part-2" tabindex="-1">maxima and minima
   </li>
-  <li>curve sketching
+  <li id="section-5-2-outcome-3-part-3" tabindex="-1">curve sketching
   </li>
 </ul>
   </li>
@@ -670,21 +1137,79 @@
 </button>
 <script>
   const menu = document.getElementById('strand-menu');
+  const tree = menu.querySelector('.index-tree');
   const wideScreen = window.matchMedia('(min-width: 52rem)');
+  const indexLinks = new Map(Array.from(tree.querySelectorAll('a:not([data-reference])'),
+    link => [link.hash.slice(1), link]));
+  let currentLink;
+
   function setMenuForWidth() {
     menu.open = wideScreen.matches;
   }
+
+  function showInIndex(link) {
+    for (let row = link.closest('li'); row && tree.contains(row); row = row.parentElement.closest('li')) {
+      const group = row.querySelector(':scope > details.index-group');
+      if (group) group.open = true;
+    }
+  }
+
+  function keepIndexLinkVisible() {
+    if (!menu.open || !currentLink || !currentLink.getClientRects().length) return;
+    const frame = tree.getBoundingClientRect();
+    const item = currentLink.getBoundingClientRect();
+    if (item.top < frame.top) tree.scrollTop += item.top - frame.top - 4;
+    else if (item.bottom > frame.bottom) tree.scrollTop += item.bottom - frame.bottom + 4;
+  }
+
+  function syncIndex() {
+    const target = document.getElementById(location.hash.slice(1));
+    let entry = target;
+    while (entry && !indexLinks.has(entry.id)) entry = entry.parentElement;
+    if (currentLink) currentLink.removeAttribute('aria-current');
+    currentLink = entry ? indexLinks.get(entry.id) : null;
+    if (!currentLink) return;
+    const common = target.closest('details.common');
+    if (common) common.open = true;
+    showInIndex(currentLink);
+    currentLink.setAttribute('aria-current', 'location');
+    requestAnimationFrame(keepIndexLinkVisible);
+  }
+
   setMenuForWidth();
   document.documentElement.classList.add('enhanced');
+  if (!location.hash && wideScreen.matches) tree.querySelector('.index-group').open = true;
+  syncIndex();
+  window.addEventListener('hashchange', syncIndex);
   wideScreen.addEventListener('change', setMenuForWidth);
-  menu.addEventListener('click', event => {
-    if (event.target.closest('a') && !wideScreen.matches) menu.open = false;
+  menu.addEventListener('toggle', () => {
+    if (menu.open) requestAnimationFrame(keepIndexLinkVisible);
   });
-  menu.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.open) {
+
+  tree.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    const common = target.closest('details.common');
+    if (common) common.open = true;
+    if (link.classList.contains('branch-link')) {
+      showInIndex(link);
+      // Keep keyboard users in the index while they drill down.
+      requestAnimationFrame(() => link.focus({preventScroll: true}));
+    } else if (!wideScreen.matches) {
       menu.open = false;
-      menu.querySelector('summary').focus();
     }
+    if (link.hash === location.hash) syncIndex();
+  });
+
+  menu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    const group = wideScreen.matches && event.target.closest('details.index-group[open]');
+    const closing = group || menu;
+    closing.open = false;
+    closing.querySelector(':scope > summary').focus();
+    event.preventDefault();
   });
 
   const view = document.getElementById('view');
