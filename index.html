@@ -1,230 +1,457 @@
 <!doctype html>
 <html lang="en-IE">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leaving Certificate Mathematics · Ordinary Level</title>
-<meta name="description" content="One Ordinary Level Maths learning outcome at a time. 1.1 Counting: arrangements of distinct objects.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='4' r='3' fill='%230000ff'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23006b31'/%3E%3Ccircle cx='12' cy='20' r='3' fill='%23b00000'/%3E%3C/svg%3E" type="image/svg+xml">
-<style>
-@font-face{font-family:TeX;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/fonts/KaTeX_Main-Regular.woff2) format("woff2");font-display:swap}
-:root{--blue:#0000ff;--red:#b00000;--green:#006b31;--white:#fff;color-scheme:light}
-*{box-sizing:border-box}
-html{background:var(--white)}
-body{margin:0;color:#000;background:var(--white);font:clamp(1.05rem,2.4vw,1.3rem)/1.48 TeX,"Latin Modern Roman",Georgia,serif}
-main{width:min(100%,48rem);margin-inline:auto;padding:clamp(1rem,5vw,3.8rem) clamp(1.1rem,5vw,3rem) 4.5rem}
-header{margin-bottom:clamp(1.75rem,4vw,3rem);padding-bottom:.55rem;border-bottom:1px solid var(--blue)}
-h1{font-size:clamp(1.1rem,3vw,1.55rem);font-weight:normal;margin:0}
-h2{font-size:clamp(1.95rem,7vw,3.2rem);font-weight:normal;line-height:1.08;margin:.22em 0 .45em}
-h3{font-size:1.1em;margin:.9em 0 .25em;font-weight:normal}
-.strand,.label{font-size:.84em;color:var(--green);margin:0}
-p{margin:.5em 0}
-a{color:inherit;text-underline-offset:.18em}
-.question{margin-top:clamp(1.3rem,4vw,2.2rem);padding-top:.6rem;border-top:1px solid var(--blue)}
-summary{cursor:pointer;color:var(--green);width:fit-content;padding:.23em 0}
-details{margin-top:.7em}
-.solution{padding:.35rem 0 0}
-.slots{display:flex;align-items:center;justify-content:center;gap:clamp(.17rem,1vw,.5rem);margin:1rem 0 .55rem;padding:0;white-space:nowrap;list-style:none}
-.slot{display:grid;place-items:center;min-width:clamp(1.28rem,5vw,2.25rem);aspect-ratio:1;border:1px solid currentColor;border-radius:50%;line-height:1}
-.times{color:var(--red)}
-.result{text-align:center;font-size:1.25em;margin:.25em 0 .65em}
-.source{font-size:.78em;color:var(--green);margin-top:1.6rem}
-button{color:var(--blue);background:var(--white)}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-#view{position:fixed;inset:auto max(.3rem,env(safe-area-inset-right)) max(.3rem,env(safe-area-inset-bottom)) auto;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:4px;cursor:pointer;padding:0}
-#view[hidden]{display:none}
-#view svg{width:16px;height:16px}
-#view[aria-pressed=true] .expand,#view[aria-pressed=false] .shrink{display:none}
-body.focus main{width:min(100%,55rem)}
-:fullscreen{background:var(--white);overflow:auto}
-@media print{main{width:auto;padding:0}#view{display:none!important}}
-
-[hidden]{display:none!important}
-main{width:min(100%,69rem);min-height:100svh;display:flex;flex-direction:column;padding-top:clamp(1.1rem,5vw,3rem);padding-bottom:1.55rem}
-header{margin-bottom:clamp(1rem,4vw,2.1rem);padding-bottom:.35rem;border-bottom-color:currentColor;display:flex;justify-content:space-between;align-items:center}
-.running{font-size:.83em;margin:0}
-.sheet{max-width:100%}
-.home h1{font-size:clamp(2rem,6.1vw,3.8rem);line-height:1.06;font-weight:bold}
-.home .subtitle{font-size:clamp(1.45rem,4.7vw,2.25rem);line-height:1.15;margin:.25em 0}
-.home h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:bold;margin:.95em 0 .45em}
-.home h3{margin:.65em 0 .12em;font-size:1.15em;font-weight:bold}
-.contents-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,4vw,3rem)}
-.contents-grid ul{list-style:none;padding:0;margin:0}
-.contents-grid .topic,.contents-grid a{text-decoration:none;display:inline-grid;grid-template-columns:3em minmax(0,1fr);align-items:baseline}
-.contents-grid a:hover,.contents-grid a:focus-visible{text-decoration:underline}
-.contents-grid .study{font-weight:bold;color:var(--green)}
-.pages{margin-top:auto;padding-top:1.25rem;text-align:center;font-size:.82em}
-.lesson h1{font-size:clamp(1.9rem,7vw,3.2rem);line-height:1.08;margin:.22em 0 .45em;font-weight:bold}
-.strand,.label,.source,summary{color:#000}
-.question{border-top-color:currentColor}
-.solution .slots,.solution .times,.solution .result,.solution .exam-answer{color:var(--blue)}
-.working-answer{margin:.65em 0 .4em}
-.menu{position:relative;margin:0}
-.menu summary{display:grid;place-items:center;list-style:none;width:44px;height:44px;padding:0;margin:0;border:0}
-.menu summary::-webkit-details-marker{display:none}
-.menu svg{width:17px;height:17px}
-.menu nav{position:absolute;z-index:2;right:0;top:100%;min-width:12rem;border:1px solid currentColor;background:white;padding:.35rem 0}
-.menu nav a{display:block;padding:.36em .8em;text-decoration:none}
-.menu nav a[aria-current=page]{font-weight:bold}
-body.focus main{width:min(100%,76rem)}
-@media(max-width:700px){.contents-grid{grid-template-columns:1fr;gap:0}main{padding-bottom:2.7rem}}
-@media print{.menu{display:none!important}}
-
-#home-title{display:flex;align-items:center;gap:.24em}
-.brand-mark{width:.81em;height:.81em;flex:none}
-
-.sheet,header,.contents-grid>div{min-width:0}
-.sheet{overflow-wrap:anywhere}
-#home-title>span{min-width:0}
-.contents-grid .topic,.contents-grid a{grid-template-columns: minmax(2.5em,3em) minmax(0,1fr)}
-.menu nav{min-width:min(12rem,calc(100vw - 3rem))}
-.object-key,.object-groups ol{list-style:none;padding:0;margin:.45em 0;display:flex;gap:.45em 1.15em;flex-wrap:wrap}
-.object-key li,.object-groups li{display:flex;align-items:center;gap:.3em}
-.object-key svg,.object-groups svg{width:1.55em;height:1.55em;flex:none}
-.object-key{gap:.65em}.object-key svg{width:1.9em;height:1.9em}
-.object-key li,.object-groups li{color:#000}
-.object-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:.5em 1.15em;margin:.65em 0}
-.object-groups ol{flex-direction:column;gap:.28em}
-.object-groups ol{padding:.35em 0;border-top:1px solid currentColor}
-.slots{width:min(100%,22em);display:grid;grid-template-columns:repeat(6,minmax(0,2fr) minmax(0,1fr)) minmax(0,2fr);gap:clamp(0px,.5vw,.25rem);margin-inline:auto;text-align:center}
-.slot{min-width:0;width:100%;max-width:2.2em;justify-self:center}
-@media(max-width:560px){.object-groups ol{flex-direction:row}}
-
-.experiment{display:flex;flex-wrap:wrap;gap:.45em .7em;align-items:center;margin:.45em 0;min-height:2em}
-.experiment button{font:inherit;color:#000;border:1px solid currentColor;border-radius:.2em;padding:.1em .45em;cursor:pointer}
-.experiment-output{display:inline-flex;gap:.25em}
-.experiment-output svg{width:1.55em;height:1.55em}
-.experiment-output.spinning svg{animation:reel .115s ease-in-out infinite}
-@keyframes reel{50%{transform:translateY(.18em);opacity:.48}}
-@media(prefers-reduced-motion:reduce){.experiment-output.spinning svg{animation:none}}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.credits{font-size:.72em}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning Outcomes Only · Ordinary Level · Leaving Certificate Mathematics</title>
+  <meta name="description" content="Leaving Certificate Mathematics Ordinary Level learning outcomes only, grouped by the five syllabus strands.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='4' r='3' fill='%230000ff'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23006b31'/%3E%3Ccircle cx='12' cy='20' r='3' fill='%23b00000'/%3E%3C/svg%3E" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171a18;
+      --muted: #46564c;
+      --green: #00633d;
+      --line: #cbd6cf;
+      --serif: "Latin Modern Roman", "STIX Two Text", Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: white; }
+    body { margin: 0; color: var(--ink); font: 1.14rem/1.53 var(--serif); }
+    a { color: var(--green); text-underline-offset: .17em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(72rem, calc(100% - 2 * clamp(1.05rem, 5vw, 3.5rem))); margin-inline: auto; }
+    .skip { position: absolute; top: .4rem; left: .4rem; padding: .5rem; background: white; z-index: 4; }
+    .skip:not(:focus) { clip-path: inset(100%); }
+    .masthead { padding: clamp(1.7rem, 5vw, 3.9rem) 0 clamp(1.3rem, 3.1vw, 2.45rem); border-bottom: 1px solid var(--ink); }
+    .identity { display: flex; align-items: center; gap: .55em; margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.54rem); }
+    .brand-mark { width: 1.42em; height: 1.42em; flex: none; }
+    h1, h2, h3 { margin: 0; line-height: 1.17; }
+    h1 { margin-top: .33em; font-size: clamp(2.08rem, 5.2vw, 3.72rem); letter-spacing: -.035em; text-wrap: balance; }
+    .spread { display: grid; grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.9rem); align-items: start; }
+    .strand-index { position: sticky; top: 1.1rem; margin-top: 1.55rem; font-family: var(--sans); }
+    .strand-index summary { display: flex; align-items: center; gap: .8rem; width: fit-content; min-height: 2.75rem; cursor: pointer; list-style: none; font-weight: 650; color: var(--ink); }
+    .strand-index summary::-webkit-details-marker { display: none; }
+    .strand-index summary::after { content: ""; width: .48rem; height: .48rem; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: translateY(-.1rem) rotate(45deg); }
+    .strand-index details[open] summary::after { transform: translateY(.15rem) rotate(225deg); }
+    .strand-index ol { margin: .2rem 0 0; padding: 0; list-style: none; }
+    .strand-index a { display: grid; grid-template-columns: 1.15rem 1fr; gap: .38rem; align-items: baseline; padding: .46rem .2rem .46rem 0; font-size: .99rem; line-height: 1.35; text-decoration: none; }
+    .strand-index a:hover, .strand-index a:focus-visible { text-decoration: underline; }
+    .nav-number, .code { font-variant-numeric: tabular-nums; }
+    .nav-number { color: var(--muted); font-size: .85em; }
+    main { min-width: 0; }
+    .strand { padding: 2rem 0 1.65rem; scroll-margin-top: 1rem; }
+    .strand + .strand { border-top: 1px solid var(--ink); }
+    .strand-label { display: block; margin-bottom: .42rem; color: var(--green); font: 650 .84rem/1.4 var(--sans); }
+    h2 { font-size: clamp(1.68rem, 4vw, 2.55rem); letter-spacing: -.021em; }
+    .topic { margin-top: 1.35rem; padding-top: 1.06rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+    .topic h3 { display: flex; align-items: baseline; gap: .63em; font-size: clamp(1.25rem, 2.35vw, 1.55rem); }
+    .code { flex: none; color: var(--green); font: 625 .76em/1.3 var(--sans); }
+    .topic ul { max-width: 69ch; margin: .64rem 0 0; padding-left: 1.35rem; }
+    .topic li { padding-left: .1rem; }
+    .topic li + li { margin-top: .38rem; }
+    .topic li::marker { color: var(--muted); font-size: .88em; }
+    .math { font-variant-numeric: lining-nums; }
+    sup, sub { font-size: .72em; line-height: 0; }
+    .sources { margin: 1.35rem 0 0; font: .85rem/1.55 var(--sans); color: var(--muted); }
+    .credit { border-top: 1px solid var(--line); margin-bottom: 1.7rem; }
+    .credit p { margin: .9rem 2rem .9rem 0; max-width: 86ch; font: .84rem/1.55 var(--sans); color: var(--muted); }
+    .anchor { display: block; height: 0; scroll-margin-top: 1rem; }
+    #view { position: fixed; right: max(.45rem, env(safe-area-inset-right)); bottom: max(.45rem, env(safe-area-inset-bottom)); width: 44px; height: 44px; padding: .77rem; color: var(--green); background: white; border: 1px solid var(--line); border-radius: .3rem; cursor: pointer; z-index: 1; }
+    #view svg { display: block; width: 100%; height: 100%; }
+    #view[aria-pressed=true] .expand, #view[aria-pressed=false] .shrink { display: none; }
+    body.focus .wrap { width: min(82rem, calc(100% - 2rem)); }
+    :fullscreen { background: white; overflow: auto; }
+    @media (max-width: 51.99rem) {
+      .spread { display: block; }
+      .strand-index { position: static; top: 0; z-index: 2; margin: 0; background: white; border-bottom: 1px solid var(--line); }
+      .enhanced .strand-index { position: sticky; }
+      .strand-index summary { width: 100%; justify-content: space-between; padding-right: .4rem; font-size: 1rem; }
+      .strand-index ol { max-height: 52vh; overflow-y: auto; margin: 0 0 .45rem; }
+      .strand-index a { min-height: 2.75rem; align-content: center; }
+      .strand { padding-top: 1.5rem; }
+      .strand, .topic, .anchor, .topic h3 { scroll-margin-top: 3.45rem; }
+      .credit p { margin-right: 2.8rem; }
+    }
+    @media (max-width: 34rem) {
+      h1 { font-size: clamp(1.52rem, 7.3vw, 2.45rem); }
+      h1 span { display: block; }
+    }
+    @page { size: A4; margin: 16mm 18mm; }
+    @media print {
+      body { font: 11pt/1.34 Georgia, serif; color: black; }
+      .wrap, body.focus .wrap { width: auto; margin: 0; }
+      .spread { display: block; }
+      .skip, .strand-index, #view { display: none !important; }
+      .masthead { padding: 0 0 4mm; }
+      .identity { font-size: 12pt; }
+      h1 { font-size: 23pt; }
+      h2 { font-size: 18pt; break-after: avoid; }
+      .strand { padding: 5mm 0 4mm; }
+      .strand-label, .code, .topic li::marker, a { color: black; }
+      .topic { margin-top: 3.5mm; padding-top: 2mm; }
+      .topic h3 { font-size: 13pt; break-after: avoid; }
+      .topic ul { max-width: none; margin-top: 1.6mm; }
+      .topic li { break-inside: avoid; }
+      .topic li + li { margin-top: 1mm; }
+      .sources, .credit p { font-size: 8pt; }
+      .sources { margin-top: 3mm; }
+      .credit { margin-bottom: 0; }
+    }
+  </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="rugby-boot" viewBox="0 0 112 112"><image width="112" height="112" href="data:image/png;base64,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"/></symbol><symbol id="rugby-ball" viewBox="0 0 112 112"><image width="112" height="112" href="data:image/png;base64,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"/></symbol><symbol id="rugby-guard" viewBox="0 0 112 112"><image width="112" height="112" href="data:image/png;base64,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"/></symbol></defs></svg>
-<main>
-
-<header aria-label="Page navigation">
-<p class="running" id="running-title" hidden>Leaving Certificate Mathematics · Ordinary Level</p>
-<span aria-hidden="true"></span>
-<details class="menu" id="menu"><summary aria-label="Navigation menu" title="Navigation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Pages"><a href="#contents" id="home-link">1 · Contents</a><a href="#counting-arrangements" id="lesson-link">2 · Counting</a></nav></details>
-</header>
-<section class="home sheet" id="contents" aria-labelledby="home-title">
-<h1 id="home-title" tabindex="-1"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" role="img" aria-labelledby="title"><title id="title">Well Connected</title><circle cx="9" cy="9" r="7" fill="#E63329"/><circle cx="35" cy="9" r="7" fill="#3FAE49"/><circle cx="9" cy="35" r="7" fill="#2D7DD2"/><circle cx="35" cy="35" r="7" fill="#1A1A1A"/><circle cx="22" cy="22" r="6" fill="#858585"/></svg><span>Leaving Certificate Mathematics</span></h1>
-<p class="subtitle">Ordinary Level</p>
-<h2>Contents</h2>
-<div class="contents-grid"><div><section><h3>Statistics and Probability</h3><ul><li><a class="study" href="#counting-arrangements"><span>SP1</span><span>Counting</span></a></li><li><span class="topic"><span>SP2</span><span>Concepts of probability</span></span></li><li><span class="topic"><span>SP3</span><span>Outcomes of random processes</span></span></li><li><span class="topic"><span>SP4</span><span>Statistical reasoning</span></span></li><li><span class="topic"><span>SP5</span><span>Finding, collecting and organising data</span></span></li><li><span class="topic"><span>SP6</span><span>Representing data graphically and numerically</span></span></li><li><span class="topic"><span>SP7</span><span>Analysing, interpreting and drawing inferences from data</span></span></li></ul></section><section><h3>Geometry and Trigonometry</h3><ul><li><span class="topic"><span>GT1</span><span>Synthetic geometry</span></span></li><li><span class="topic"><span>GT2</span><span>Co-ordinate geometry</span></span></li><li><span class="topic"><span>GT3</span><span>Trigonometry</span></span></li><li><span class="topic"><span>GT4</span><span>Transformation geometry, enlargements</span></span></li></ul></section></div><div><section><h3>Number</h3><ul><li><span class="topic"><span>N1</span><span>Number systems</span></span></li><li><span class="topic"><span>N2</span><span>Indices</span></span></li><li><span class="topic"><span>N3</span><span>Arithmetic</span></span></li><li><span class="topic"><span>N4</span><span>Length, area and volume</span></span></li></ul></section><section><h3>Algebra</h3><ul><li><span class="topic"><span>AF1</span><span>Expressions</span></span></li><li><span class="topic"><span>AF2</span><span>Solving equations</span></span></li><li><span class="topic"><span>AF3</span><span>Inequalities</span></span></li><li><span class="topic"><span>AF4</span><span>Complex numbers</span></span></li></ul></section><section><h3>Functions</h3><ul><li><span class="topic"><span>AF5</span><span>Functions</span></span></li><li><span class="topic"><span>AF6</span><span>Calculus</span></span></li></ul></section></div></div>
-
-</section>
-<article class="lesson sheet" id="counting-arrangements" aria-labelledby="outcome-title" hidden>
-<p class="strand">Statistics and Probability</p>
-<h1 id="outcome-title" tabindex="-1">1.1 Counting</h1>
-<p class="label">Learning outcome</p>
-<p>Count the arrangements of <var>n</var> distinct objects (<var>n</var>!).</p>
-<section class="question" aria-labelledby="objects-title">
-<h3 id="objects-title">Three distinct objects</h3>
-<ul class="object-key" aria-label="Three distinct objects"><li aria-label="Rugby boot"><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-boot"/></svg></li><li aria-label="Rugby ball"><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-ball"/></svg></li><li aria-label="Gumshield"><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-guard"/></svg></li></ul>
-<p>Arrange these objects in a row at random. First pick one of the three. Once it’s chosen, there are two choices for the second position, then one for the last.</p>
-<div class="experiment"><button type="button" id="try-arrangement">Try the random experiment</button><div class="experiment-output" id="experiment-output" hidden><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-boot"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-ball"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-guard"/></svg></div><span class="sr-only" id="experiment-status" aria-live="polite"></span></div>
-<p>Each full row is an <strong>outcome</strong>. The six possible rows below form the <strong>sample space</strong>.</p>
-<div class="object-groups" role="group" aria-label="All six arrangements, grouped by the first object"><ol role="list" aria-label="Orders with rugby boot first"><li aria-label="Rugby boot, Rugby ball, Gumshield"><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-boot"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-ball"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-guard"/></svg></li><li aria-label="Rugby boot, Gumshield, Rugby ball"><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-boot"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-guard"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-ball"/></svg></li></ol><ol role="list" aria-label="Orders with rugby ball first"><li aria-label="Rugby ball, Rugby boot, Gumshield"><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-ball"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-boot"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-guard"/></svg></li><li aria-label="Rugby ball, Gumshield, Rugby boot"><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-ball"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-guard"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-boot"/></svg></li></ol><ol role="list" aria-label="Orders with gumshield first"><li aria-label="Gumshield, Rugby boot, Rugby ball"><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-guard"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-boot"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-ball"/></svg></li><li aria-label="Gumshield, Rugby ball, Rugby boot"><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-guard"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-ball"/></svg><svg aria-hidden="true" viewBox="0 0 112 112"><use href="#rugby-boot"/></svg></li></ol></div>
-<p>The <strong>fundamental principle of counting</strong> says to multiply the numbers of choices: <strong>3 × 2 × 1 = 6</strong>.</p>
-</section>
-<section class="question" aria-labelledby="question-title">
-<h3 id="question-title">Exam-style question</h3>
-<p>There are seven letter cards, one for each letter in <strong>MUNSTER</strong>. In how many ways can all seven cards be arranged in a row?</p>
-<h3>What to do</h3>
-<p>“Arrange” means order matters. There are seven distinct cards, so draw seven circles, one for each position. Fill in the number of choices: seven for the first position, then six, then five, down to one.</p>
-<p>Multiply the numbers of choices, just as you did with the three objects.</p>
-<details>
-<summary>Show exam working</summary>
-<div class="solution">
-<div class="slots" role="img" aria-label="Seven choices times six times five times four times three times two times one">
-<span class="slot">7</span><span class="times">×</span><span class="slot">6</span><span class="times">×</span><span class="slot">5</span><span class="times">×</span><span class="slot">4</span><span class="times">×</span><span class="slot">3</span><span class="times">×</span><span class="slot">2</span><span class="times">×</span><span class="slot">1</span>
-</div>
-<p class="result"><strong>7! = 5,040</strong></p>
-<p class="exam-answer">The seven cards can be arranged in <strong>5,040 ways</strong>.</p>
-</div>
-</details>
-</section>
-<p class="source">Ordinary Level syllabus · §1.1</p>
-<details class="credits"><summary>Illustration credits</summary>Boot and ball: SVG Repo (CC0). <a href="https://www.flaticon.com/free-icon/mouth-guard_8461950" rel="noopener noreferrer">Mouth guard icon by Elastic1, Flaticon</a>.</details>
-</article>
-<footer class="pages" id="page-number" aria-label="Page 1">1</footer>
-</main>
+  <a class="skip" href="#outcomes">Skip to learning outcomes</a>
+  <header id="contents" class="masthead wrap">
+    <span id="page=1" class="anchor" aria-hidden="true"></span>
+    <p class="identity"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#E63329"/><circle cx="35" cy="9" r="7" fill="#3FAE49"/><circle cx="9" cy="35" r="7" fill="#2D7DD2"/><circle cx="35" cy="35" r="7" fill="#1A1A1A"/><circle cx="22" cy="22" r="6" fill="#858585"/></svg> Leaving Certificate Mathematics</p>
+    <h1 id="home-title"><span>Ordinary Level</span> <span>Learning Outcomes Only</span></h1>
+  </header>
+  <div class="spread wrap">
+    <nav class="strand-index" id="strands" aria-label="Learning outcomes by strand">
+      <details id="strand-menu" open>
+        <summary>Strands</summary>
+        <ol role="list">
+          <li><a href="#statistics-and-probability"><span class="nav-number">1</span> <span>Statistics and Probability</span></a></li>
+          <li><a href="#geometry-and-trigonometry"><span class="nav-number">2</span> <span>Geometry and Trigonometry</span></a></li>
+          <li><a href="#number"><span class="nav-number">3</span> <span>Number</span></a></li>
+          <li><a href="#algebra"><span class="nav-number">4</span> <span>Algebra</span></a></li>
+          <li><a href="#functions"><span class="nav-number">5</span> <span>Functions</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <main id="outcomes" tabindex="-1">
+      <section class="strand" id="statistics-and-probability" aria-labelledby="strand-1-title" tabindex="-1">
+        <h2 id="strand-1-title"><span class="strand-label">Strand 1</span> Statistics and Probability</h2>
+        <section class="topic" id="section-1-1">
+          <span class="anchor" id="counting-arrangements" aria-hidden="true"></span>
+          <span class="anchor" id="page=2" aria-hidden="true"></span>
+          <h3 id="SP1"><span class="code">1.1</span> <span>Counting</span></h3>
+          <ul>
+            <li>Use <var>n</var>! to count the possible orders of <var>n</var> distinct objects.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-1-2">
+          <h3 id="SP2"><span class="code">1.2</span> <span>Concepts of probability</span></h3>
+          <ul>
+            <li>Use sets to describe a random experiment, its outcomes and its sample space.</li>
+            <li>Use Venn diagrams to explain probabilities involving ‘and’ or ‘or’, including events that are mutually exclusive.</li>
+            <li>Calculate an expected value and interpret what it means in context.</li>
+            <li>Use a probability model to decide whether to accept or reject a statement involving uncertainty.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-1-3">
+          <h3 id="SP3"><span class="code">1.3</span> <span>Outcomes of random processes</span></h3>
+          <ul>
+            <li>Calculate the probability that two independent events both occur.</li>
+            <li>Apply Bernoulli trials to situations with two possible outcomes, independent trials and a constant probability of success.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-1-4">
+          <h3 id="SP4"><span class="code">1.4</span> <span>Statistical reasoning</span></h3>
+          <ul>
+            <li>Discuss how taking repeated samples can help a statistician draw conclusions about a population.</li>
+            <li>Explain how different data displays can lead to different conclusions and how a display can mislead its reader.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-1-5">
+          <h3 id="SP5"><span class="code">1.5</span> <span>Finding, collecting and organising data</span></h3>
+          <ul>
+            <li>Distinguish between an observational study and an experiment.</li>
+            <li>Plan a way to collect the data needed to answer a statistical question.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-1-6">
+          <h3 id="SP6"><span class="code">1.6</span> <span>Representing data graphically and numerically</span></h3>
+          <ul>
+            <li>Choose a display to bring out a particular feature of a data set and explain how another display might show a different feature.</li>
+            <li>Draw stem-and-leaf plots, including back-to-back plots, and histograms with equal class intervals.</li>
+            <li>Draw a scatter plot, describe the direction and strength of the relationship, and fit a line by eye.</li>
+            <li>Use a calculator to find a correlation coefficient.</li>
+            <li>Find quartiles and use them to calculate the interquartile range.</li>
+            <li>Calculate the mean, median and mode from a frequency table with up to five class intervals, estimating where grouping requires it.</li>
+            <li>Find the standard deviation with a calculator. Interpret both standard deviation and interquartile range as measures of spread.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-1-7">
+          <h3 id="SP7"><span class="code">1.7</span> <span>Analysing, interpreting and drawing inferences from data</span></h3>
+          <ul>
+            <li>Describe patterns in a sample and use them to suggest what may be true of the population.</li>
+            <li>Draw a conclusion from data and identify sources of uncertainty or error in that conclusion.</li>
+            <li>Describe the empirical rule for a normal distribution, relating roughly 68%, 95% and 99.7% of values to intervals within one, two and three standard deviations of the mean respectively.</li>
+            <li>Use probability to judge whether sample data are consistent with a hypothesis.</li>
+            <li>Find a survey’s margin of error and use it to give an interval of plausible values for a population proportion.</li>
+            <li>Carry out an informal test of a claim about a population proportion. Use the sample evidence to interpret the result in context.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-1-8">
+          <h3><span class="code">1.8</span> <span>Synthesis and problem-solving</span></h3>
+          <ul>
+            <li>Recognise patterns in data or chance processes and use them to make a generalisation or a conjecture.</li>
+            <li>Explain and justify a finding. Communicate the mathematics, the reasoning and the result both orally and in writing.</li>
+            <li>Apply probability and statistics in real-life, everyday and unfamiliar situations. Analyse the information in words, graphs or diagrams to solve the problem.</li>
+          </ul>
+        </section>
+        <p class="sources">Ordinary Level syllabus, pages <a href="https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17">17</a>, <a href="https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=19">19</a>, <a href="https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=21">21</a>.</p>
+      </section>
+      <section class="strand" id="geometry-and-trigonometry" aria-labelledby="strand-2-title" tabindex="-1">
+        <h2 id="strand-2-title"><span class="strand-label">Strand 2</span> Geometry and Trigonometry</h2>
+        <section class="topic" id="section-2-1">
+          <h3 id="GT1"><span class="code">2.1</span> <span>Synthetic geometry</span></h3>
+          <ul>
+            <li>Construct a triangle’s circumcentre and circumcircle, its incentre and incircle, and a 60° angle using a straight edge and compasses (constructions 16–18).</li>
+            <li>Construct a triangle’s centroid and orthocentre, and draw a tangent at a given point on a circle (constructions 19–21).</li>
+            <li>Use the terms theorem, proof, axiom, corollary, converse and implies when reasoning about a result.</li>
+            <li>Investigate theorems 7, 8, 11–13, 16–18, 20 and 21 and corollary 6. Use established results to solve geometry problems involving up to two such results.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-2-2">
+          <h3 id="GT2"><span class="code">2.2</span> <span>Co-ordinate geometry</span></h3>
+          <ul>
+            <li>Find the area of a triangle from the co-ordinates of its vertices.</li>
+            <li>Use slopes to decide whether two lines are parallel or perpendicular.</li>
+            <li>Recognise <span class='math'><var>y</var> − <var>y</var><sub>1</sub> = <var>m</var>(<var>x</var> − <var>x</var><sub>1</sub>)</span> as the equation of a straight line through a known point with slope <var>m</var>.</li>
+            <li>Recognise <span class='math'>(<var>x</var> − <var>h</var>)<sup>2</sup> + (<var>y</var> − <var>k</var>)<sup>2</sup> = <var>r</var><sup>2</sup></span> as a circle with centre (<var>h</var>, <var>k</var>) and radius <var>r</var>.</li>
+            <li>Solve problems involving a straight line and a circle centred at the origin.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-2-3">
+          <h3 id="GT3"><span class="code">2.3</span> <span>Trigonometry</span></h3>
+          <ul>
+            <li>Calculate an arc length or a sector area when the central angle is measured in degrees.</li>
+            <li>Use the cosine rule to find an unknown angle or side of a triangle.</li>
+            <li>Find lengths and angles in right-angled and non-right-angled triangles in two or three dimensions.</li>
+            <li>Use the unit circle to define sine and cosine for angles from 0° to 360°.</li>
+            <li>Apply the nine <a href='https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=45'>Ordinary Level trigonometric formulae</a> in the syllabus appendix.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-2-4">
+          <h3 id="GT4"><span class="code">2.4</span> <span>Transformation geometry and enlargements</span></h3>
+          <ul>
+            <li>Use a centre and scale factor to enlarge or reduce a figure, working with 0 &lt; <var>k</var> &lt; 1, <var>k</var> &gt; 1 and rational scale factors.</li>
+            <li>Use enlargement to solve problems about scale drawings, heights or distances.</li>
+            <li>Investigate how the scale factor changes the area of a figure.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-2-5">
+          <h3><span class="code">2.5</span> <span>Synthesis and problem-solving</span></h3>
+          <ul>
+            <li>Recognise patterns in figures or measurements and use them to form a conjecture or a generalisation.</li>
+            <li>Explain and justify a geometric conclusion, communicating the reasoning and result orally and in writing.</li>
+            <li>Use geometry or trigonometry in everyday and unfamiliar situations. Interpret the information in words, graphs or diagrams to solve a problem.</li>
+          </ul>
+        </section>
+        <p class="sources">Ordinary Level syllabus, page <a href="https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25">25</a>.</p>
+      </section>
+      <section class="strand" id="number" aria-labelledby="strand-3-title" tabindex="-1">
+        <h2 id="strand-3-title"><span class="strand-label">Strand 3</span> Number</h2>
+        <section class="topic" id="section-3-1">
+          <h3 id="N1"><span class="code">3.1</span> <span>Number systems</span></h3>
+          <ul>
+            <li>Identify and calculate with irrational numbers. Explain why the rational numbers form a proper subset of the real numbers.</li>
+            <li>Use the four arithmetic operations with natural numbers (ℕ), integers (ℤ), rational numbers (ℚ) and real numbers (ℝ).</li>
+            <li>Represent a complex number <var>a</var> + <var>ib</var> on an Argand diagram. Add and subtract complex numbers and interpret those operations geometrically.</li>
+            <li>Multiply and divide complex numbers in rectangular form and work with complex conjugates.</li>
+            <li>Solve practical problems using arithmetic and the modulus (absolute value) of a real number.</li>
+            <li>Apply the associative, commutative and distributive properties where they hold.</li>
+            <li>Use a number line to investigate arithmetic with real numbers, and use patterns to derive rules for simple fractions.</li>
+            <li>Estimate, round to a specified accuracy, check approximations and calculate errors, including percentage error.</li>
+            <li>Generate a sequence of numbers or objects, investigate its pattern and use the pattern to continue it.</li>
+            <li>Link sequences and series to everyday situations and represent them with tables, diagrams or formulae.</li>
+            <li>Describe in words how successive terms of a sequence are related.</li>
+            <li>Write the first <var>n</var> terms of a series and the corresponding sums. Use summation notation (∑) and limit notation as <var>n</var> tends to infinity.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-3-2">
+          <h3 id="N2"><span class="code">3.2</span> <span>Indices</span></h3>
+          <ul>
+            <li>Solve problems involving integer and rational powers.</li>
+            <li>Write a positive rational number in scientific notation <var>a</var> × 10<sup><var>n</var></sup>, with 1 ≤ <var>a</var> &lt; 10 and integer <var>n</var>.</li>
+            <li>Use the index laws for products and quotients of powers, powers of powers and powers of products, with integer bases and rational exponents where the laws apply.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-3-3">
+          <h3 id="N3"><span class="code">3.3</span> <span>Arithmetic</span></h3>
+          <ul>
+            <li>Identify the information needed for a problem and decide on an exact or approximate solution.</li>
+            <li>Calculate pay per unit of time, including overtime.</li>
+            <li>Calculate income tax by applying the appropriate rates to each tax band.</li>
+            <li>Convert an amount from one currency to another using an exchange rate.</li>
+            <li>Calculate percentage profit, loss, discount, mark-up, margin, compound interest, compound depreciation and tax.</li>
+            <li>Compare relative changes using percentage increase or decrease.</li>
+            <li>Solve problems involving fixed costs and variable costs.</li>
+            <li>Use the annual equivalent rate (AER) in a cost analysis of an investment or loan over no more than three periods.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-3-4">
+          <h3 id="N4"><span class="code">3.4</span> <span>Length, area and volume</span></h3>
+          <ul>
+            <li>Choose appropriate metric units and commonly used derived units, including units for speed and density.</li>
+            <li>Calculate the perimeter or area of discs, triangles, rectangles, squares, parallelograms, trapezia, sectors and figures built from these shapes.</li>
+            <li>Use nets made from rectangles, triangles, discs or sectors to investigate the surface areas of prisms, cylinders and cones.</li>
+            <li>Calculate volumes of rectangular solids, spheres, right circular cones and combinations of these solids.</li>
+            <li>Calculate surface areas of rectangular solids, cylinders, spheres, cones and combinations of these solids.</li>
+            <li>Use the trapezoidal rule to approximate an area.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-3-5">
+          <h3><span class="code">3.5</span> <span>Synthesis and problem-solving</span></h3>
+          <ul>
+            <li>Recognise numerical patterns and use them to propose a general rule or conjecture.</li>
+            <li>Explain and justify a numerical result and its implications, both orally and in writing.</li>
+            <li>Apply number and measurement in familiar, real-life and unfamiliar situations. Interpret information in words, graphs or diagrams to solve a problem.</li>
+          </ul>
+        </section>
+        <p class="sources">Ordinary Level syllabus, pages <a href="https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29">29</a>, <a href="https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=31">31</a>, <a href="https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=33">33</a>.</p>
+      </section>
+      <section class="strand" id="algebra" aria-labelledby="strand-4-title" tabindex="-1">
+        <h2 id="strand-4-title"><span class="strand-label">Strand 4</span> Algebra</h2>
+        <section class="topic" id="section-4-1">
+          <h3 id="AF1"><span class="code">4.1</span> <span>Expressions</span></h3>
+          <ul>
+            <li>Substitute values to evaluate an expression. Expand brackets, regroup terms and factorise expressions of degree two.</li>
+            <li>Add or subtract linear expressions in two variables and quadratic expressions in one variable, with integer coefficients.</li>
+            <li>Add or subtract up to three algebraic fractions with linear or constant numerators and non-zero integer denominators.</li>
+            <li>Add or subtract two fractions with integer numerators and denominators of the form <var>x</var> + <var>b</var>, where the constants are integers.</li>
+            <li>Multiply a quadratic expression by a linear expression with integer coefficients. Work backwards by inspection to recover the factors.</li>
+            <li>Multiply or divide two fractions whose numerators and denominators have the form <var>x</var> + <var>a</var> for integer constants, wherever the operations are defined.</li>
+            <li>Rearrange a formula to change its subject.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-4-2">
+          <h3 id="AF2"><span class="code">4.2</span> <span>Solving equations</span></h3>
+          <ul>
+            <li>Solve linear equations in one variable with integer, fractional or decimal coefficients.</li>
+            <li>Solve a pair of simultaneous linear equations in two variables and interpret the solution.</li>
+            <li>Solve <span class='math'><var>x</var><sup>2</sup> + <var>bx</var> + <var>c</var> = 0</span> with rational coefficients using factors or the quadratic formula.</li>
+            <li>Use the quadratic formula to solve <span class='math'><var>ax</var><sup>2</sup> + <var>bx</var> + <var>c</var> = 0</span> for rational coefficients with <var>a</var> ≠ 0.</li>
+            <li>Solve a linear equation and a quadratic equation in two variables simultaneously, and interpret the solutions.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-4-3">
+          <h3 id="AF3"><span class="code">4.3</span> <span>Inequalities</span></h3>
+          <ul>
+            <li>Find all real <var>x</var> satisfying <var>ax</var> + <var>b</var> ≤ <var>k</var> or <var>ax</var> + <var>b</var> ≥ <var>k</var>, for rational <var>a</var>, <var>b</var> and <var>k</var>.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-4-4">
+          <h3 id="AF4"><span class="code">4.4</span> <span>Complex numbers</span></h3>
+          <ul>
+            <li>Add, subtract, multiply and divide complex numbers written in rectangular form <var>a</var> + <var>ib</var>.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-4-5">
+          <h3><span class="code">4.5</span> <span>Synthesis and problem-solving</span></h3>
+          <ul>
+            <li>Recognise algebraic patterns and use them to form generalisations or conjectures.</li>
+            <li>Explain and justify an algebraic conclusion. Communicate the method, reasoning and result orally and in writing.</li>
+            <li>Use algebra in everyday and unfamiliar situations, interpreting the information given in words, graphs or diagrams to solve a problem.</li>
+          </ul>
+        </section>
+        <p class="sources">Ordinary Level syllabus, pages <a href="https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=37">37</a>, <a href="https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39">39</a>.</p>
+      </section>
+      <section class="strand" id="functions" aria-labelledby="strand-5-title" tabindex="-1">
+        <h2 id="strand-5-title"><span class="strand-label">Strand 5</span> Functions</h2>
+        <section class="topic" id="section-5-1">
+          <h3 id="AF5"><span class="code">5.1</span> <span>Functions</span></h3>
+          <ul>
+            <li>Decide whether a relation is a function by checking that each input has exactly one output.</li>
+            <li>Form a composite function by applying two functions in the specified order.</li>
+            <li>Draw graphs of linear functions with rational coefficients and quadratic functions with integer coefficients for real <var>x</var>.</li>
+            <li>Draw graphs of cubic functions for real <var>x</var> when the coefficient of <var>x</var><sup>3</sup> is +1 or −1 and the other coefficients are integers.</li>
+            <li>Draw <var>y</var> = <var>a</var><sup><var>x</var></sup> for real <var>x</var> and positive integer <var>a</var>.</li>
+            <li>Use a linear, quadratic, cubic or exponential graph to interpret <var>f</var>(<var>x</var>) = <var>k</var>, <var>f</var>(<var>x</var>) &lt; <var>k</var> and <var>f</var>(<var>x</var>) &gt; <var>k</var> for real <var>k</var>.</li>
+            <li>Estimate a rate of change from a graph.</li>
+            <li>Use graph intersections to find approximate solutions of <var>f</var>(<var>x</var>) = <var>g</var>(<var>x</var>), where each function is linear, quadratic or cubic.</li>
+            <li>Read from graphs where <var>f</var>(<var>x</var>) &lt; <var>g</var>(<var>x</var>), with a linear <var>f</var> and a quadratic <var>g</var> of leading coefficient +1 or −1, both with integer coefficients.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-5-2">
+          <h3 id="AF6"><span class="code">5.2</span> <span>Calculus</span></h3>
+          <ul>
+            <li>Use graphs and numerical values to investigate how the slope between two points approaches the tangent slope as the points come together.</li>
+            <li>Interpret the derivative as an instantaneous rate of change.</li>
+            <li>Differentiate combinations of polynomials using the sum, difference, constant-multiple and product rules.</li>
+            <li>Use derivatives to solve problems about rates of change, speed and acceleration.</li>
+            <li>Use differentiation to identify local maximum and minimum values.</li>
+          </ul>
+        </section>
+        <section class="topic" id="section-5-3">
+          <h3><span class="code">5.3</span> <span>Synthesis and problem-solving</span></h3>
+          <ul>
+            <li>Recognise patterns in functions and use them to make a generalisation or conjecture.</li>
+            <li>Explain and justify what a function or its graph tells you, communicating the reasoning and conclusion orally and in writing.</li>
+            <li>Use functions in real-life and unfamiliar situations. Analyse information expressed in words, graphs or diagrams to solve the problem.</li>
+          </ul>
+        </section>
+        <p class="sources">Ordinary Level syllabus, page <a href="https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43">43</a>.</p>
+      </section>
+    </main>
+  </div>
+  <footer class="credit wrap">
+    <p>Outcomes summarised from the <a href="https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf">Leaving Certificate Mathematics syllabus</a> for examination from 2015. © Department of Education and Skills. Source provided by the National Council for Curriculum and Assessment. <a href="https://ncca.ie/en/open-data-and-the-re-use-of-public-sector-information/">Re-use terms</a>.</p>
+  </footer>
 <button id="view" type="button" aria-label="Full screen" title="Full screen" aria-pressed="false" hidden>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path class="expand" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="shrink" d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg>
 </button>
 <script>
-const get=id=>document.getElementById(id);
-const rugbyOrders=[["boot","ball","guard"],["boot","guard","ball"],["ball","boot","guard"],["ball","guard","boot"],["guard","boot","ball"],["guard","ball","boot"]],rugbyLabels={"boot":"Rugby boot","ball":"Rugby ball","guard":"Gumshield"};
-let attempts=0, spinning=false;
-const experimentButton=get('try-arrangement');
-const experimentOutput=get('experiment-output');
-function drawRugbyOrder(){
- return rugbyOrders[Math.floor(Math.random()*rugbyOrders.length)];
-}
-function showRugbyOrder(order){
- experimentOutput.querySelectorAll('use').forEach((el,i)=>el.setAttribute('href','#rugby-'+order[i]));
- experimentOutput.hidden=false;
-}
-experimentButton.addEventListener('click',()=>{
- if(spinning) return;
- const result=drawRugbyOrder();
- const reveal=()=>{
-  showRugbyOrder(result);
-  experimentOutput.classList.remove('spinning');
-  experimentButton.removeAttribute('aria-disabled');
-  get('experiment-status').textContent='Arrangement '+(++attempts)+': '+result.map(k=>rugbyLabels[k]).join(', ')+'.';
-  spinning=false;
- };
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){reveal();return;}
- spinning=true;
- experimentButton.setAttribute('aria-disabled','true');
- showRugbyOrder(drawRugbyOrder());
- experimentOutput.classList.add('spinning');
- [100,215,340].forEach(t=>window.setTimeout(()=>showRugbyOrder(drawRugbyOrder()),t));
- window.setTimeout(reveal,475);
-});
-const view=get('view');
-const menu=get('menu');
-const home=get('contents');
-const lesson=get('counting-arrangements');
-function renderPage(moveFocus){
- const showLesson=location.hash==='#counting-arrangements'||location.hash==='#page=2';
- home.hidden=showLesson;lesson.hidden=!showLesson;get('running-title').hidden=!showLesson;
- get('page-number').textContent=showLesson?'2':'1';
- get('page-number').setAttribute('aria-label',showLesson?'Page 2':'Page 1');
- get('home-link').setAttribute('aria-current',showLesson?'false':'page');
- get('lesson-link').setAttribute('aria-current',showLesson?'page':'false');
- menu.open=false;
- if(moveFocus){window.scrollTo(0,0);get(showLesson?'outcome-title':'home-title').focus({preventScroll:true});}
-}
-window.addEventListener('hashchange',()=>renderPage(true));
-menu.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false;});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
-renderPage(false);
-const root=document.documentElement;
-const native=Boolean(document.fullscreenEnabled&&root.requestFullscreen);
-let focus=false;
-function sync(){
- const active=Boolean(document.fullscreenElement)||focus;
- const name=document.fullscreenElement?'Exit full screen':focus?'Exit focus view':native?'Full screen':'Focus view';
- view.setAttribute('aria-pressed',String(active));view.setAttribute('aria-label',name);view.title=name;
-}
-function toggleFocus(){
- focus=!focus;document.body.classList.toggle('focus',focus);sync();
-}
-view.hidden=false;
-view.addEventListener('click',async()=>{
- if(document.fullscreenElement) await document.exitFullscreen();
- else if(focus||!native) toggleFocus();
- else {try {await root.requestFullscreen()} catch {toggleFocus()}}
-});
-document.addEventListener('fullscreenchange',sync);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&focus)toggleFocus()});
-sync();
+  const menu = document.getElementById('strand-menu');
+  const wideScreen = window.matchMedia('(min-width: 52rem)');
+  function setMenuForWidth() {
+    menu.open = wideScreen.matches;
+  }
+  setMenuForWidth();
+  document.documentElement.classList.add('enhanced');
+  wideScreen.addEventListener('change', setMenuForWidth);
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a') && !wideScreen.matches) menu.open = false;
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+
+  const view = document.getElementById('view');
+  const root = document.documentElement;
+  const nativeFullscreen = Boolean(document.fullscreenEnabled && root.requestFullscreen);
+  function syncView() {
+    const focused = document.body.classList.contains('focus');
+    const active = Boolean(document.fullscreenElement) || focused;
+    const label = nativeFullscreen && !focused
+      ? (active ? 'Exit full screen' : 'Full screen')
+      : (active ? 'Exit focus view' : 'Focus view');
+    view.setAttribute('aria-pressed', String(active));
+    view.setAttribute('aria-label', label);
+    view.title = label;
+  }
+  view.addEventListener('click', async () => {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else if (nativeFullscreen && !document.body.classList.contains('focus')) {
+      try {
+        await root.requestFullscreen();
+      } catch {
+        document.body.classList.add('focus');
+      }
+    } else {
+      document.body.classList.toggle('focus');
+    }
+    syncView();
+  });
+  document.addEventListener('fullscreenchange', syncView);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      document.body.classList.remove('focus');
+      syncView();
+    }
+  });
+  view.hidden = false;
+  syncView();
 </script>
 </body>
 </html>
