@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Learning Outcomes | Well Connected</title>
 <meta name="description" content="Choose a course to read its learning outcomes online."><link rel="icon" href="/well-connected-mark.svg" type="image/svg+xml">
-<script>if(location.hash && !['#courses','#main'].includes(location.hash))location.replace('ordinary-level.html'+location.hash)</script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#1d2428;background:#fff;font:16px/1.5 system-ui,sans-serif}.shell{width:min(920px,calc(100% - 36px));margin-inline:auto}
 header{border-bottom:1px solid #e4e6e5}.bar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:inline-flex;align-items:center;gap:12px;font-weight:650}.brand img{width:32px;height:32px}
@@ -9,12 +8,78 @@ a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #1265a3;o
 main{padding:42px 0 64px}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.08;letter-spacing:-.045em;margin:0}p{color:#4d5852;margin:12px 0 28px}section+section{margin-top:24px}h2{font-size:.875rem;letter-spacing:.035em;margin:0 0 9px;color:#42594e}ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .course{min-height:55px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #dde4de;border-radius:10px;padding:12px 15px;background:#fafbf9;font-weight:650}.course:hover{border-color:#6f9683;background:#f0f7f2}.arrow{color:#28644e;flex:none}
 @media(max-width:560px){main{padding-top:30px}ul{grid-template-columns:1fr}}
-.source{display:block;color:#4d5852;font-size:.78rem;font-weight:450;margin-top:2px}.programme-note{font-size:.875rem;margin:10px 0 0}.programme-note a{text-decoration:underline;text-underline-offset:2px}</style></head><body>
+.source{display:block;color:#4d5852;font-size:.78rem;font-weight:450;margin-top:2px}.programme-note{font-size:.875rem;margin:10px 0 0}.programme-note a{text-decoration:underline;text-underline-offset:2px}
+[hidden]{display:none!important}.browser main{padding-top:16px}.browser .bar{min-height:44px}.browser .brand img{width:24px;height:24px}
+.switchbar{position:sticky;z-index:3;top:0;background:#fff;border-bottom:1px solid #dce5df;padding:9px 0 8px;display:grid;gap:8px}
+.switchline,.viewline{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.switchline label{font-weight:700;font-size:.95rem}
+.switchline select{font:inherit;color:#123b32;border:1px solid #94ada3;border-radius:7px;background:white;padding:5px 8px;max-width:100%;min-height:38px;flex:1}
+.quick{display:flex;gap:5px;flex-wrap:wrap}.quick button{font:600 .81rem system-ui,sans-serif;cursor:pointer;background:#f3f7f5;color:#204e42;border:1px solid #d6e4dc;border-radius:6px;padding:7px 10px;min-height:36px}
+.quick button[aria-pressed=true]{background:#205146;color:#fff;border-color:#205146}.quick button:hover:not([aria-pressed=true]){background:#e2eee8}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1265a3;outline-offset:3px}
+.browser h1.compact{font-size:clamp(1.35rem,4vw,2rem);margin-bottom:4px}.viewline{justify-content:space-between;font-size:.84rem;margin-block:7px}.viewline a,.external a{text-decoration:underline;text-underline-offset:2px;color:#245a49}.viewline strong{color:#344a42}
+.viewer{margin:0;border:1px solid #dae4de;border-radius:10px;overflow:hidden;background:#fff}.viewer iframe{display:block;width:100%;border:0;height:max(280px,calc(100vh - var(--frame-offset,210px) - 12px));height:max(280px,calc(100dvh - var(--frame-offset,210px) - 12px))}
+.catalogue{margin-top:16px}.catalogue>summary{cursor:pointer;color:#285d4f;font-weight:650;padding:7px 0}.catalogue>div{padding-top:12px}
+.external{padding:18px;border:1px solid #dce4df;border-radius:8px}.external h2{font-size:1rem}.external p{margin:0 0 8px}
+@media(max-width:480px){.shell{width:calc(100% - 24px)}.browser main{padding-top:10px}.quick{gap:4px}.quick button{padding-inline:7px}.switchline{gap:7px}.switchline label{font-size:.84rem}}
+</style></head><body>
 <header><div class="shell bar"><a class="brand" href="/" aria-label="Well Connected Home"><img src="/well-connected-mark.svg" alt="" width="32" height="32">Well Connected</a><a href="/" class="home">Home</a></div></header>
-<main id="main" class="shell"><h1>Learning Outcomes</h1><p>Choose a course to read its learning outcomes.</p><div id="courses">
-<section><h2>Junior Cycle</h2><ul><li><a class="course" href="/jcmaths/specification/">Mathematics<span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" href="/jcscience/specification/">Science<span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" href="jc-history.html"><span>History<small class="source">Learning outcomes · Interactive timeline</small></span><span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" href="business.html#junior-cycle"><span>Business Studies<small class="source">Official learning outcomes</small></span><span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" href="pe.html#junior-cycle"><span>Physical Education (PE)<small class="source">135-hour specification</small></span><span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
-<section><h2>Transition Year</h2><ul><li><a class="course" href="ty-maths.html">Mathematics · Sample programme<span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
-<section><h2>Leaving Certificate</h2><ul><li><a class="course" href="ordinary-level.html">Mathematics · Ordinary Level<span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" href="/lchlmaths/">Mathematics · Higher Level<span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" href="/lcflmaths/">Mathematics · Foundation Level<span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" href="/lophysics/">Physics<span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" href="https://www.curriculumonline.ie/getmedia/46931efd-8fa6-4c31-9ec3-dfb9e870fa1a/Leaving-Certificate-Specification-Applied-Mathematics_EN_1.pdf#page=16"><span>Applied Mathematics<small class="source">Official outcomes · PDF, page 16</small></span><span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" href="https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/computer-science/strands-and-learning-outcomes/"><span>Computer Science<small class="source">Official outcomes · examinations to June 2028</small></span><span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" href="business.html#leaving-certificate"><span>Business<small class="source">Revised specification · September 2025</small></span><span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" href="pe.html#leaving-certificate"><span>Physical Education (PE)<small class="source">2026 and 2018 specifications</small></span><span aria-hidden="true" class="arrow">→</span></a></li></ul><p class="programme-note">New Computer Science cohort from September 2027: <a href="https://www.curriculumonline.ie/getmedia/e794b22c-902f-4a8d-babb-fc7610454198/SC-Computer-Science-ENG-INT.pdf">read the revised specification</a>.</p></section>
-<section><h2>Senior Cycle Framework</h2><ul><li><a class="course" href="pe.html#senior-cycle"><span>Physical Education (PE)<small class="source">Senior Cycle PE Framework</small></span><span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
-<section><h2>Leaving Certificate Applied</h2><ul><li><a class="course" href="/lcamaths/">Mathematical Applications<span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
-</div></main></body></html>
+<main id="main" class="shell"><h1 id="page-title">Learning Outcomes</h1><p id="intro">Choose a course to read its learning outcomes.</p><div id="switchbar" class="switchbar" hidden><div class="switchline"><label for="subject">Subject and level</label><select id="subject"></select></div><div class="quick" aria-label="Quick subject choices"></div></div><div id="viewline" class="viewline" hidden><strong id="active-course" aria-live="polite"></strong><a id="open-original">Open original page ↗</a></div><div id="viewer" class="viewer" hidden></div><div id="external" class="external" hidden></div><div id="courses">
+<section><h2>Junior Cycle</h2><ul><li><a class="course" data-key="jc-maths" data-label="Junior Cycle Maths" href="/jcmaths/specification/">Mathematics<span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" data-key="jc-science" data-label="Junior Cycle Science" href="/jcscience/specification/">Science<span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" data-key="jc-history" data-label="Junior Cycle History" href="jc-history.html"><span>History<small class="source">Learning outcomes · Interactive timeline</small></span><span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" data-key="jc-business" data-label="Junior Cycle Business Studies" href="business.html#junior-cycle"><span>Business Studies<small class="source">Official learning outcomes</small></span><span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" data-key="jc-pe" data-label="Junior Cycle PE" href="pe.html#junior-cycle"><span>Physical Education (PE)<small class="source">135-hour specification</small></span><span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
+<section><h2>Transition Year</h2><ul><li><a class="course" data-key="ty-maths" data-label="Transition Year Maths" href="ty-maths.html">Mathematics · Sample programme<span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
+<section><h2>Leaving Certificate</h2><ul><li><a class="course" data-key="lc-ordinary" data-label="Leaving Cert Maths · Ordinary" href="ordinary-level.html">Mathematics · Ordinary Level<span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" data-key="lc-higher" data-label="Leaving Cert Maths · Higher" href="/lchlmaths/">Mathematics · Higher Level<span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" data-key="lc-foundation" data-label="Leaving Cert Maths · Foundation" href="/lcflmaths/">Mathematics · Foundation Level<span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" data-key="physics" data-label="Leaving Cert Physics" href="/lophysics/">Physics<span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" data-key="applied-maths" data-label="Leaving Cert Applied Maths" href="https://www.curriculumonline.ie/getmedia/46931efd-8fa6-4c31-9ec3-dfb9e870fa1a/Leaving-Certificate-Specification-Applied-Mathematics_EN_1.pdf#page=16"><span>Applied Mathematics<small class="source">Official outcomes · PDF, page 16</small></span><span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" data-key="computer-science" data-label="Leaving Cert Computer Science" href="https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/computer-science/strands-and-learning-outcomes/"><span>Computer Science<small class="source">Official outcomes · examinations to June 2028</small></span><span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" data-key="lc-business" data-label="Leaving Cert Business" href="business.html#leaving-certificate"><span>Business<small class="source">Revised specification · September 2025</small></span><span aria-hidden="true" class="arrow">→</span></a></li><li><a class="course" data-key="lc-pe" data-label="Leaving Cert PE" href="pe.html#leaving-certificate"><span>Physical Education (PE)<small class="source">2026 and 2018 specifications</small></span><span aria-hidden="true" class="arrow">→</span></a></li></ul><p class="programme-note">New Computer Science cohort from September 2027: <a href="https://www.curriculumonline.ie/getmedia/e794b22c-902f-4a8d-babb-fc7610454198/SC-Computer-Science-ENG-INT.pdf">read the revised specification</a>.</p></section>
+<section><h2>Senior Cycle Framework</h2><ul><li><a class="course" data-key="senior-pe" data-label="Senior Cycle PE Framework" href="pe.html#senior-cycle"><span>Physical Education (PE)<small class="source">Senior Cycle PE Framework</small></span><span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
+<section><h2>Leaving Certificate Applied</h2><ul><li><a class="course" data-key="lca-maths" data-label="LCA Mathematical Applications" href="/lcamaths/">Mathematical Applications<span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
+</div></main><script>
+(()=>{'use strict';
+const base=new URL('./',location.href);
+const select=document.querySelector('#subject'), quick=document.querySelector('.quick'), viewer=document.querySelector('#viewer'), external=document.querySelector('#external');
+const courses=new Map(), qs=new URLSearchParams(location.search);
+const source=new URL("https://www.curriculumonline.ie/getmedia/e794b22c-902f-4a8d-babb-fc7610454198/SC-Computer-Science-ENG-INT.pdf");
+const hash=location.hash;
+if(hash&&!['#courses','#main'].includes(hash)&&!qs.has('subject')){location.replace('ordinary-level.html'+hash);return;}
+for(const section of document.querySelectorAll('#courses section')){
+  const group=document.createElement('optgroup');group.label=section.querySelector('h2').textContent;
+  for(const a of section.querySelectorAll('a[data-key]')){
+    const {key,label}=a.dataset,url=new URL(a.getAttribute('href'),base);
+    courses.set(key,{label,url});group.append(new Option(label,key));
+    if(url.origin===location.origin)a.addEventListener('click',e=>{if(e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;e.preventDefault();activate(key,true);window.scrollTo(0,0);requestAnimationFrame(fit);});
+  }
+  select.append(group);
+}
+const catalogue=document.createElement('details');catalogue.className='catalogue';catalogue.id='courses';
+const summary=document.createElement('summary');summary.textContent='Browse all courses and official sources';catalogue.append(summary);
+const original=document.querySelector('#courses');original.removeAttribute('id');original.before(catalogue);catalogue.append(original);
+const buttons=new Map();
+for(const [key,label] of [['physics','Physics'],['jc-maths','JC Maths'],['jc-science','JC Science'],['lc-ordinary','LC Ordinary'],['lc-higher','LC Higher']]){
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-label',courses.get(key).label);b.onclick=()=>activate(key,true);quick.append(b);buttons.set(key,b);
+}
+function fit(){if(!viewer.hidden)viewer.style.setProperty('--frame-offset',Math.max(0,viewer.getBoundingClientRect().top)+'px');}
+let active;
+function activate(key,save){
+  if(!courses.has(key))key='physics';
+  if(save){const u=new URL(location.href);u.searchParams.set('subject',key);u.hash='';if(u.href!==location.href)history.pushState(null,'',u);}
+  if(active===key)return;
+  active=key;const {url,label}=courses.get(key);select.value=key;
+  for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(k===key));
+  document.querySelector('#active-course').textContent=label;
+  document.querySelector('#open-original').href=url.href;
+  document.querySelector('#viewline').hidden=false;
+  viewer.replaceChildren();external.replaceChildren();
+  const internal=url.origin===location.origin;viewer.hidden=!internal;external.hidden=internal;
+  if(internal){
+    const frame=document.createElement('iframe');frame.title=label+' learning outcomes';
+    frame.src=url.href;viewer.append(frame);fit();
+  }else{
+    const h=document.createElement('h2');h.textContent='Official curriculum source';
+    const p=document.createElement('p'),a=document.createElement('a');a.href=url.href;a.textContent='Open '+label+' outcomes ↗';p.append(a);external.append(h,p);
+    if(key==='computer-science'){const n=document.createElement('p'),next=document.createElement('a');next.href=source.href;next.textContent='Revised specification for the September 2027 cohort ↗';n.append(next);external.append(n);}
+  }
+}
+document.body.classList.add('browser');document.querySelector('#page-title').classList.add('compact');document.querySelector('#intro').hidden=true;document.querySelector('#switchbar').hidden=false;
+select.addEventListener('change',()=>activate(select.value,true));
+window.addEventListener('popstate',()=>activate(new URLSearchParams(location.search).get('subject'),false));
+window.addEventListener('resize',fit);if('ResizeObserver'in window)new ResizeObserver(fit).observe(document.querySelector('#switchbar'));
+activate(qs.get('subject'),false);
+if(hash==='#courses'){catalogue.open=true;catalogue.scrollIntoView();}
+})();
+</script></body></html>
